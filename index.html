@@ -41,7 +41,15 @@ main{max-width:950px;margin:auto;padding:0 13px 90px}
 .item,.post{background:white;border:1px solid var(--line);border-radius:15px;padding:13px;margin:10px 0}
 .post h3{margin:7px 0}
 .post p{white-space:pre-wrap;line-height:1.45}
-.post img,.item img{width:100%;max-height:270px;object-fit:cover;border-radius:12px;margin-top:8px}
+.post img,.item img{width:100%;max-height:330px;object-fit:contain;border-radius:12px;margin-top:8px;background:#fff8fb}
+.photo-choice{border:1px solid var(--line);background:#fff8fb;border-radius:14px;padding:10px;margin:8px 0 12px}
+.photo-choice img{display:block;width:100%;height:auto;max-height:200px;object-fit:contain;border-radius:10px;margin-bottom:8px}
+input[type=file]{padding:9px;background:#fff8fb}
+input[type=file]::file-selector-button{border:1px solid var(--line);background:var(--pink2);border-radius:9px;color:var(--rose);font-weight:700;padding:10px;margin-right:8px;cursor:pointer}
+.photo-slot{margin:8px 0;min-height:28px}
+.photo-slot img{display:block}
+.profile-photo-current .photo-slot img{height:112px;width:112px;border-radius:50%;object-fit:cover;border:3px solid var(--pink2)}
+button:disabled{opacity:.65;cursor:wait}
 .notice{padding:12px;border-radius:13px;background:#fff0f5;color:#8d4b67;font-size:13px;margin:10px 0}
 .good{background:var(--green);color:#477052}
 .bad{background:#fff0f0;color:#a34e55}
@@ -156,8 +164,10 @@ main{max-width:950px;margin:auto;padding:0 13px 90px}
     <textarea id="postContent" maxlength="2000" placeholder="Store, location, availability and details..."></textarea>
     <label>Store (optional)</label>
     <select id="postStore"><option value="">Choose a store</option></select>
-    <label>Photo URL (optional)</label>
-    <input id="postPhoto" type="url" placeholder="https://...">
+    <label for="postPhoto">Upload a photo (optional)</label>
+    <input id="postPhoto" type="file" accept="image/*" aria-describedby="postPhotoHint">
+    <p class="tiny" id="postPhotoHint">Choose from your photo library or camera. Shared with eligible community members; avoid faces, addresses and personal details.</p>
+    <div class="photo-choice hidden" id="postPhotoChoice"><img id="postPhotoPreview" alt="Selected photo" class="hidden"><div class="row"><span class="tiny" id="postPhotoName"></span><button type="button" class="secondary small" id="postPhotoClear">Clear selection</button></div></div>
     <div class="actions"><button id="publishPost">Share with community</button></div>
    </div>
    <div id="postingLocked" class="notice">Posting unlocks after an admin approves your account.</div>
@@ -189,7 +199,10 @@ main{max-width:950px;margin:auto;padding:0 13px 90px}
     <div><label>Brand</label><input id="collectionBrand"></div>
     <div><label>Size</label><input id="collectionSize" placeholder="e.g. 8 inch"></div>
    </div>
-   <label>Photo URL (optional)</label><input id="collectionPhoto" type="url">
+   <label for="collectionPhoto">Upload a photo (optional)</label>
+    <input id="collectionPhoto" type="file" accept="image/*" aria-describedby="collectionPhotoHint">
+    <p class="tiny" id="collectionPhotoHint">This collection photo is private to your account.</p>
+    <div class="photo-choice hidden" id="collectionPhotoChoice"><img id="collectionPhotoPreview" alt="Selected photo" class="hidden"><div class="row"><span class="tiny" id="collectionPhotoName"></span><button type="button" class="secondary small" id="collectionPhotoClear">Clear selection</button></div></div>
    <button id="addCollection">Add to collection</button>
   </div>
   <div id="collectionList" class="grid"></div>
@@ -211,7 +224,12 @@ main{max-width:950px;margin:auto;padding:0 13px 90px}
    <p id="profileEmail" class="muted"></p>
    <label>Display name</label><input id="profileDisplay">
    <label>Username</label><input id="profileUsername">
-   <label>Avatar URL</label><input id="profileAvatar" type="url">
+   <div id="currentProfilePhoto" class="profile-photo-current"></div>
+   <label for="profileAvatar">Upload a profile photo (optional)</label>
+    <input id="profileAvatar" type="file" accept="image/*" aria-describedby="profileAvatarHint">
+    <p class="tiny" id="profileAvatarHint">Your profile photo is visible to you and authorized admins. Choose a squishy or another non-identifying image.</p>
+    <div class="photo-choice hidden" id="profileAvatarChoice"><img id="profileAvatarPreview" alt="Selected photo" class="hidden"><div class="row"><span class="tiny" id="profileAvatarName"></span><button type="button" class="secondary small" id="profileAvatarClear">Clear selection</button></div></div>
+   <label id="removeProfileAvatarLabel" class="hidden"><input id="removeProfileAvatar" type="checkbox" style="width:auto"> Remove current profile photo</label>
    <button id="saveProfile">Save profile</button>
    <div class="actions"><button id="signout" class="secondary">Sign out</button></div>
   </div>
@@ -293,6 +311,168 @@ async function logAdmin(action,details=""){
    staff_id:user.id,action,details
   });
  }catch(error){console.warn("Admin activity log unavailable",error);}
+}
+
+
+/* PRIVATE PHOTO UPLOADS */
+const PHOTO_BUCKETS=Object.freeze({post:"Community-photos",collection:"Private-phtos",avatar:"Profile-photos"});
+const photoInputs=["postPhoto","collectionPhoto","profileAvatar"];
+const previewUrls=new Map();
+const storedPhotoUrls=new Map();
+const invalidSlots=new WeakSet();
+const startedSlots=new WeakSet();
+const photoPathPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.jpg$/i;
+function validPhotoPath(path){return typeof path==="string" && photoPathPattern.test(path);}
+function ownedPhotoPath(path,uid){return validPhotoPath(path)&&path.split("/")[0]===uid;}
+function revokePreview(id){
+ const url=previewUrls.get(id);
+ if(url)URL.revokeObjectURL(url);
+ previewUrls.delete(id);
+ $(id+"Preview").removeAttribute("src");
+ $(id+"Preview").classList.add("hidden");
+}
+function clearSelectedPhoto(id){
+ revokePreview(id);
+ $(id).value="";
+ $(id+"Choice").classList.add("hidden");
+ $(id+"Name").textContent="";
+}
+photoInputs.forEach(id=>{
+ $(id+"Clear").onclick=()=>clearSelectedPhoto(id);
+ $(id).addEventListener("change",()=>{
+  revokePreview(id);
+  const file=$(id).files[0];
+  $(id+"Choice").classList.toggle("hidden",!file);
+  if(!file)return;
+  if(id==="profileAvatar")$("removeProfileAvatar").checked=false;
+  $(id+"Name").textContent=file.name;
+  const url=URL.createObjectURL(file);
+  previewUrls.set(id,url);
+  const img=$(id+"Preview");
+  img.onload=()=>{if(previewUrls.get(id)===url)img.classList.remove("hidden");};
+  img.onerror=()=>{if(previewUrls.get(id)===url)img.classList.add("hidden");};
+  img.src=url;
+ });
+});
+$("removeProfileAvatar").onchange=()=>{if($("removeProfileAvatar").checked)clearSelectedPhoto("profileAvatar");};
+
+async function preparePhoto(file,kind){
+ if(!file || file.size===0)throw new Error("Choose a photo first.");
+ if(file.size>25*1024*1024)throw new Error("Choose a photo smaller than 25 MB.");
+ const supported=/^image\/(jpeg|png|webp|heic|heif)$/i.test(file.type)||(!file.type&&/\.(jpe?g|png|webp|heic|heif)$/i.test(file.name));
+ if(!supported)throw new Error("Choose a JPG, PNG, WEBP, or HEIC photo.");
+ const url=URL.createObjectURL(file);
+ const img=new Image();
+ try{
+  await new Promise((resolve,reject)=>{
+   img.onload=resolve;
+   img.onerror=()=>reject(new Error("This photo could not be opened. Try choosing a JPG or PNG instead."));
+   img.src=url;
+  });
+  if(!img.naturalWidth||!img.naturalHeight)throw new Error("This photo could not be opened.");
+  const maximum=kind==="avatar"?640:1600;
+  const factor=Math.min(1,maximum/Math.max(img.naturalWidth,img.naturalHeight));
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.max(1,Math.round(img.naturalWidth*factor));
+  canvas.height=Math.max(1,Math.round(img.naturalHeight*factor));
+  const context=canvas.getContext("2d");
+  if(!context)throw new Error("Photo conversion is unavailable on this device.");
+  context.fillStyle="#ffffff";
+  context.fillRect(0,0,canvas.width,canvas.height);
+  context.drawImage(img,0,0,canvas.width,canvas.height);
+  // Re-encode pixels, not the original file; original EXIF/location metadata is not uploaded.
+  const limit=kind==="avatar"?2097152:5242880;
+  for(const quality of [0.88,0.72,0.55]){
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",quality));
+   if(blob&&blob.type==="image/jpeg"&&blob.size<=limit)return blob;
+  }
+  throw new Error("This photo is still too large. Try a smaller image.");
+ }finally{URL.revokeObjectURL(url);}
+}
+async function uploadPhoto(inputId,kind,uid){
+ const file=$(inputId).files[0];
+ if(!file)return null;
+ if(!uid||user?.id!==uid||!(kind in PHOTO_BUCKETS))throw new Error("Sign in again before uploading.");
+ const blob=await preparePhoto(file,kind);
+ if(user?.id!==uid)throw new Error("Please sign in again before uploading.");
+ const path=uid+"/"+crypto.randomUUID()+".jpg";
+ const {error}=await db.storage.from(PHOTO_BUCKETS[kind]).upload(path,blob,{contentType:"image/jpeg",cacheControl:"0",upsert:false});
+ if(error)throw new Error("Photo upload failed: "+(error.message||"Please try again."));
+ return path;
+}
+async function removeOwnedPhoto(kind,path,uid){
+ if(!ownedPhotoPath(path,uid)||user?.id!==uid)return;
+ try{
+  const {error}=await db.storage.from(PHOTO_BUCKETS[kind]).remove([path]);
+  if(error)console.warn("Photo cleanup was not completed.",error.message);
+ }catch(error){console.warn("Photo cleanup could not be completed.");}
+}
+function storedPhotoHtml(kind,path,alt){
+ if(!validPhotoPath(path))return "";
+ return '<div class="photo-slot" data-photo-kind="'+esc(kind)+'" data-photo-path="'+esc(path)+'"><img class="hidden" alt="'+esc(alt)+'"><p class="tiny photo-status">Loading photo…</p></div>';
+}
+function releasePhotoScope(root){
+ root.querySelectorAll(".photo-slot").forEach(slot=>{
+  invalidSlots.add(slot);
+  if(photoObserver)photoObserver.unobserve(slot);
+  const url=storedPhotoUrls.get(slot);
+  if(url){URL.revokeObjectURL(url);storedPhotoUrls.delete(slot);}
+ });
+}
+async function loadStoredPhoto(slot){
+ if(startedSlots.has(slot)||invalidSlots.has(slot)||!slot.isConnected||!user)return;
+ startedSlots.add(slot);
+ const uid=user.id;
+ const kind=slot.dataset.photoKind;
+ const path=slot.dataset.photoPath;
+ const status=slot.querySelector(".photo-status");
+ const img=slot.querySelector("img");
+ try{
+  if(!(kind in PHOTO_BUCKETS)||!validPhotoPath(path))throw new Error("Invalid photo.");
+  if((kind==="collection"||kind==="avatar")&&!ownedPhotoPath(path,uid))throw new Error("Private photo.");
+  const {data,error}=await db.storage.from(PHOTO_BUCKETS[kind]).download(path);
+  if(error||!data)throw error||new Error("Photo unavailable.");
+  if(!slot.isConnected||invalidSlots.has(slot)||user?.id!==uid)return;
+  const url=URL.createObjectURL(data);
+  storedPhotoUrls.set(slot,url);
+  img.onload=()=>{img.classList.remove("hidden");status.classList.add("hidden");};
+  img.onerror=()=>{status.textContent="Photo unavailable.";};
+  img.src=url;
+ }catch(error){
+  if(slot.isConnected&&!invalidSlots.has(slot)&&user?.id===uid)status.textContent="Photo unavailable.";
+ }
+}
+const photoObserver=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){photoObserver.unobserve(entry.target);void loadStoredPhoto(entry.target);}});
+},{rootMargin:"180px"}):null;
+function bindPhotoScope(root){
+ root.querySelectorAll(".photo-slot").forEach(slot=>{
+  if(photoObserver)photoObserver.observe(slot);else void loadStoredPhoto(slot);
+ });
+}
+function renderCurrentProfilePhoto(){
+ const root=$("currentProfilePhoto");
+ releasePhotoScope(root);
+ root.innerHTML=storedPhotoHtml("avatar",profile?.avatar_url,"Your profile photo");
+ bindPhotoScope(root);
+ $("removeProfileAvatarLabel").classList.toggle("hidden",!profile?.avatar_url);
+ $("removeProfileAvatar").checked=false;
+}
+function resetPhotoSession(){
+ photoInputs.forEach(clearSelectedPhoto);
+ ["feedList","collectionList","currentProfilePhoto"].forEach(id=>{
+  const root=$(id);releasePhotoScope(root);root.innerHTML="";
+ });
+ $("removeProfileAvatar").checked=false;
+ $("removeProfileAvatarLabel").classList.add("hidden");
+}
+function setPhotoBusy(id,busy,label){
+ const button=$(id);
+ const inputId={publishPost:"postPhoto",addCollection:"collectionPhoto",saveProfile:"profileAvatar"}[id];
+ if(inputId){$(inputId).disabled=busy;$(inputId+"Clear").disabled=busy;}
+ if(id==="saveProfile")$("removeProfileAvatar").disabled=busy;
+ if(busy){button.dataset.originalLabel=button.textContent;button.textContent=label;button.disabled=true;}
+ else{button.textContent=button.dataset.originalLabel||button.textContent;button.disabled=false;}
 }
 
 /* SIGN IN / SIGN UP */
@@ -400,6 +580,7 @@ async function refreshSession(){
   if(result.error)throw result.error;
   current=result.data.user;
  }
+ if(user?.id!==current?.id)resetPhotoSession();
  user=current;
  if(!user)$("verifiedUsername").value="";
  $("authView").classList.toggle("hidden",!!user);
@@ -459,7 +640,7 @@ async function refreshSession(){
  $("profileEmail").textContent=user.email||"";
  $("profileDisplay").value=profile.display_name||"";
  $("profileUsername").value=profile.username||String(user.user_metadata?.username||"");
- $("profileAvatar").value=profile.avatar_url||"";
+ renderCurrentProfilePhoto();
 
  await loadAll();
 }
@@ -546,6 +727,7 @@ async function loadFeed(){
   comments=result.data||[];
  }
 
+ releasePhotoScope($("feedList"));
  $("feedList").innerHTML=(posts||[]).length?posts.map(p=>{
   const postComments=comments.filter(c=>c.post_id===p.id);
   return `
@@ -559,7 +741,7 @@ async function loadFeed(){
      ${p.stores?.name?" · "+esc(p.stores.name):""}
     </div>
     ${p.content?`<p>${esc(p.content)}</p>`:""}
-    ${p.photo_url?`<img src="${esc(p.photo_url)}" alt="Community sighting" loading="lazy" onerror="this.style.display='none'">`:""}
+    ${storedPhotoHtml("post",p.photo_url,"Community sighting photo")}
     <div class="actions">
      <button class="secondary small" data-report-post="${p.id}">Report</button>
      ${(p.author_id===user.id||admin())?`<button class="danger small" data-remove-post="${p.id}">Remove post</button>`:""}
@@ -582,6 +764,7 @@ async function loadFeed(){
   `;
  }).join(""):'<div class="panel empty">No community posts yet. Share the first sighting when your account is approved! ♡</div>';
 
+ bindPhotoScope($("feedList"));
  document.querySelectorAll("[data-comment]").forEach(button=>{
   button.onclick=async()=>{
    try{
@@ -615,23 +798,25 @@ async function loadFeed(){
 }
 
 $("publishPost").onclick=async()=>{
+ if($("publishPost").disabled)return;
+ const uid=user?.id;
+ let path=null;
+ setPhotoBusy("publishPost",true,"Sharing…");
  try{
-  if(!canPost())throw new Error("Your account must be approved and have accepted the rules before posting.");
+  if(!canPost()||!uid)throw new Error("Your account must be approved and have accepted the rules before posting.");
   const title=$("postTitle").value.trim();
   if(!title)throw new Error("Enter a post title.");
-  const payload={
-   author_id:user.id,
-   post_type:$("postType").value,
-   title,
-   content:$("postContent").value.trim()||null,
-   store_id:$("postStore").value||null,
-   photo_url:$("postPhoto").value.trim()||null
-  };
+  const payload={author_id:uid,post_type:$("postType").value,title,content:$("postContent").value.trim()||null,store_id:$("postStore").value||null,photo_url:null};
+  path=await uploadPhoto("postPhoto","post",uid);
+  payload.photo_url=path;
   const {error}=await db.from("posts").insert(payload);
-  if(error)throw error;
-  ["postTitle","postContent","postPhoto"].forEach(id=>$(id).value="");
+  if(error){if(error.code&&/^[0-9A-Z]{5}$/.test(error.code))await removeOwnedPhoto("post",path,uid);throw error;}
+  path=null;
+  ["postTitle","postContent"].forEach(id=>$(id).value="");
+  clearSelectedPhoto("postPhoto");
   await loadFeed();
  }catch(error){errorMessage(error);}
+ finally{setPhotoBusy("publishPost",false);}
 };
 
 async function reportItem(target){
@@ -653,20 +838,25 @@ async function loadCollection(){
   .eq("member_id",user.id).order("created_at",{ascending:false});
  if(error)throw error;
 
+ releasePhotoScope($("collectionList"));
  $("collectionList").innerHTML=(data||[]).length?data.map(item=>`
   <article class="item">
-   ${item.photo_url?`<img src="${esc(item.photo_url)}" alt="" loading="lazy">`:""}
+   ${storedPhotoHtml("collection",item.photo_url,"Collection photo")}
    <strong>${esc(item.item_name)}</strong>
    <p class="muted">${esc([item.brand,item.size].filter(Boolean).join(" · "))}</p>
    <button class="danger small" data-delete-collection="${item.id}">Delete</button>
   </article>
  `).join(""):'<div class="empty">Your collection is waiting for its first squishy! ♡</div>';
 
+ bindPhotoScope($("collectionList"));
  document.querySelectorAll("[data-delete-collection]").forEach(button=>{
   button.onclick=async()=>{
    try{
-    const {error}=await db.from("collection_items").delete().eq("id",button.dataset.deleteCollection);
+    if(!confirm("Delete this collection item and its photo?"))return;
+    const uid=user.id;
+    const {data,error}=await db.from("collection_items").delete().eq("id",button.dataset.deleteCollection).eq("member_id",uid).select("photo_url").single();
     if(error)throw error;
+    await removeOwnedPhoto("collection",data.photo_url,uid);
     await loadCollection();
    }catch(error){errorMessage(error);}
   };
@@ -674,20 +864,23 @@ async function loadCollection(){
 }
 
 $("addCollection").onclick=async()=>{
+ if($("addCollection").disabled)return;
+ const uid=user?.id;
+ setPhotoBusy("addCollection",true,"Saving…");
  try{
+  if(!uid)throw new Error("Sign in first.");
   const item_name=$("collectionName").value.trim();
   if(!item_name)throw new Error("Enter an item name.");
-  const {error}=await db.from("collection_items").insert({
-   member_id:user.id,
-   item_name,
-   brand:$("collectionBrand").value.trim()||null,
-   size:$("collectionSize").value.trim()||null,
-   photo_url:$("collectionPhoto").value.trim()||null
-  });
-  if(error)throw error;
-  ["collectionName","collectionBrand","collectionSize","collectionPhoto"].forEach(id=>$(id).value="");
+  const payload={member_id:uid,item_name,brand:$("collectionBrand").value.trim()||null,size:$("collectionSize").value.trim()||null,photo_url:null};
+  const path=await uploadPhoto("collectionPhoto","collection",uid);
+  payload.photo_url=path;
+  const {error}=await db.from("collection_items").insert(payload);
+  if(error){if(error.code&&/^[0-9A-Z]{5}$/.test(error.code))await removeOwnedPhoto("collection",path,uid);throw error;}
+  ["collectionName","collectionBrand","collectionSize"].forEach(id=>$(id).value="");
+  clearSelectedPhoto("collectionPhoto");
   await loadCollection();
  }catch(error){errorMessage(error);}
+ finally{setPhotoBusy("addCollection",false);}
 };
 
 /* WISHLIST */
@@ -736,16 +929,25 @@ $("addWish").onclick=async()=>{
 
 /* PROFILE */
 $("saveProfile").onclick=async()=>{
+ if($("saveProfile").disabled)return;
+ const uid=user?.id;
+ const oldPath=profile?.avatar_url||null;
+ setPhotoBusy("saveProfile",true,"Saving…");
  try{
-  const {error}=await db.from("profiles").update({
-   display_name:$("profileDisplay").value.trim(),
-   username:$("profileUsername").value.trim().replace(/^@/,""),
-   avatar_url:$("profileAvatar").value.trim()||null
-  }).eq("id",user.id);
-  if(error)throw error;
+  if(!uid)throw new Error("Sign in first.");
+  const payload={display_name:$("profileDisplay").value.trim(),username:$("profileUsername").value.trim().replace(/^@/,"")||null,avatar_url:oldPath};
+  const newPath=await uploadPhoto("profileAvatar","avatar",uid);
+  if(newPath)payload.avatar_url=newPath;
+  else if($("removeProfileAvatar").checked)payload.avatar_url=null;
+  const {error}=await db.from("profiles").update(payload).eq("id",uid).select("id").single();
+  if(error){if(newPath&&error.code&&/^[0-9A-Z]{5}$/.test(error.code))await removeOwnedPhoto("avatar",newPath,uid);throw error;}
+  if(oldPath&&oldPath!==payload.avatar_url)await removeOwnedPhoto("avatar",oldPath,uid);
+  clearSelectedPhoto("profileAvatar");
+  $("removeProfileAvatar").checked=false;
   alert("Profile saved!");
   await refresh();
  }catch(error){errorMessage(error);}
+ finally{setPhotoBusy("saveProfile",false);}
 };
 
 async function loadMyActions(){
