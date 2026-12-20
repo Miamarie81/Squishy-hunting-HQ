@@ -116,6 +116,7 @@ main{max-width:950px;margin:auto;padding:0 13px 90px}
 <section id="rulesView" class="panel auth hidden">
  <h2 class="title">Accept community rules</h2>
  <p class="muted">Your email is verified. Please confirm the community rules to continue.</p>
+ <div id="verifiedUsernameFields" class="hidden"><label for="verifiedUsername">Username</label><input id="verifiedUsername" maxlength="24" placeholder="Choose a nickname, not your real name"><p class="tiny">This name can be shown to other community members.</p></div>
  <div class="rules">
    <strong>Community rules ♡</strong><br><br>
    1. Be kind and respectful to all members.<br>
@@ -365,6 +366,17 @@ $("confirmRulesBtn").onclick=async()=>{
  if(!$("confirmRules").checked){showMessage("rulesMessage","Check the box to accept the rules.","bad");return;}
  $("confirmRulesBtn").disabled=true;
  try{
+  if(!profile || !user || !user.email_confirmed_at)throw new Error("Sign in and verify your email first.");
+  if(!profile.username){
+   const username=$("verifiedUsername").value.trim().replace(/^@/,"");
+   if(!username || username.length>24)throw new Error("Choose a username between 1 and 24 characters.");
+   const saved=await db.from("profiles").update({username}).eq("id",user.id).select("username").single();
+   if(saved.error){
+    if(saved.error.code==="23505")throw new Error("That username is already taken. Choose another.");
+    throw saved.error;
+   }
+   profile.username=saved.data.username;
+  }
   const {error}=await db.rpc("accept_community_rules",{p_version:RULES_VERSION});
   if(error)throw error;
   await refresh();
@@ -389,6 +401,7 @@ async function refreshSession(){
   current=result.data.user;
  }
  user=current;
+ if(!user)$("verifiedUsername").value="";
  $("authView").classList.toggle("hidden",!!user);
  $("pendingView").classList.add("hidden");
  $("rulesView").classList.add("hidden");
@@ -419,6 +432,8 @@ async function refreshSession(){
   return;
  }
  if(!profile.rules_accepted_at || profile.rules_version!==RULES_VERSION){
+  $("verifiedUsernameFields").classList.toggle("hidden",!!profile.username);
+  if(!profile.username && !$("verifiedUsername").value)$("verifiedUsername").value=String(user.user_metadata?.username||"").slice(0,24);
   $("rulesView").classList.remove("hidden");
   return;
  }
