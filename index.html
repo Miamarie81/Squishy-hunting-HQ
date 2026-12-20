@@ -102,7 +102,7 @@ main{max-width:950px;margin:auto;padding:0 13px 90px}
   </div>
   <label><input id="acceptRules" type="checkbox" style="width:auto"> I have read and agree to the community rules.</label>
  </div>
- <div class="actions"><button id="authSubmit">Sign in</button></div>
+ <div class="actions"><button id="authSubmit">Sign in</button><button class="secondary" id="resendVerification">Resend verification email</button></div>
  <p id="authMessage" class="muted"></p>
 </section>
 
@@ -113,6 +113,24 @@ main{max-width:950px;margin:auto;padding:0 13px 90px}
  <button id="pendingSignout" class="secondary">Sign out</button>
 </section>
 
+<section id="rulesView" class="panel auth hidden">
+ <h2 class="title">Accept community rules</h2>
+ <p class="muted">Your email is verified. Please confirm the community rules to continue.</p>
+ <div class="rules">
+   <strong>Community rules ♡</strong><br><br>
+   1. Be kind and respectful to all members.<br>
+   2. Share accurate information about sightings and restocks.<br>
+   3. Never share another person's private information without permission.<br>
+   4. Keep posts relevant to squishies and our local community.<br>
+   5. No harassment, bullying, spam, scams or unsafe meet-up pressure.<br>
+   6. Respect store employees, shoppers and store policies.<br>
+   7. Report problems instead of arguing with members.<br>
+   8. Admins may remove content or restrict accounts to protect the community.
+  </div>
+ <label><input id="confirmRules" type="checkbox" style="width:auto"> I have read and agree to the community rules.</label>
+ <div class="actions"><button id="confirmRulesBtn">Continue</button><button id="rulesSignout" class="secondary">Sign out</button></div>
+ <p id="rulesMessage" class="muted" role="status"></p>
+</section>
 <section id="appView" class="hidden">
  <div id="statusNotice" class="notice hidden"></div>
 
@@ -231,7 +249,11 @@ main{max-width:950px;margin:auto;padding:0 13px 90px}
 /* SUPABASE CONNECTION */
 const SUPABASE_URL = "https://kznvzttdkfgurzbgknla.supabase.co";
 const SUPABASE_KEY = "sb_publishable_9iwwT_DcKP7Aeia3jZBbtA_zz9juS71";
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SITE_URL = "https://miamarie81.github.io/Squishy-hunting-HQ/";
+const callbackParams = new URLSearchParams(location.hash.slice(1));
+const callbackQuery = new URLSearchParams(location.search);
+const callbackFailed = callbackParams.has("error") || callbackQuery.has("error") || callbackParams.has("error_code") || callbackQuery.has("error_code");
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{detectSessionInUrl:true}});
 const RULES_VERSION = "1.0";
 
 let user = null;
@@ -297,40 +319,90 @@ $("authSubmit").onclick=async()=>{
    if(!display_name||!username)throw new Error("Enter a display name and username.");
    if(!$("acceptRules").checked)throw new Error("You must accept the community rules to create an account.");
    const {data,error}=await db.auth.signUp({
- email,password,
- options:{
-  emailRedirectTo:"https://miamarie81.github.io/Squishy-hunting-HQ/",
-  data:{display_name}
- }
-});
+    email,password,
+    options:{
+     emailRedirectTo:SITE_URL,
+     data:{display_name,username}
+    }
+   });
    if(error)throw error;
-   if(data.user){
-    const {error:profileError}=await db.from("profiles").update({
-     username,display_name,
-     rules_accepted_at:new Date().toISOString(),
-     rules_version:RULES_VERSION
-    }).eq("id",data.user.id);
-    if(profileError)throw profileError;
-   }
-   showMessage("authMessage","Account created! Check your email to verify your address. Once verified, your account will be reviewed by an admin.","good");
+   // Email confirmation may return a user without a signed-in session.
+   // Never write profile rows from an unverified signup.
+   $("password").value="";
+   setAuthMode("login");
+   showMessage("authMessage","Check your email for the confirmation link. If you already registered, use Resend verification email or sign in after verifying.","good");
+   if(data.session)await refresh();
   }else{
    const {error}=await db.auth.signInWithPassword({email,password});
    if(error)throw error;
    await refresh();
   }
- }catch(error){showMessage("authMessage",error.message,"bad");}
+ }catch(error){showMessage("authMessage",authErrorMessage(error),"bad");}
  finally{$("authSubmit").disabled=false;}
 };
 
+function authErrorMessage(error){
+ const message=String(error?.message||"");
+ if(/load failed|failed to fetch|networkerror|fetch failed|network request failed/i.test(message))
+  return "Could not reach the account server. Check your connection or try again later. If this continues, the site owner should check the Supabase project status.";
+ if(error?.code==="email_not_confirmed" || /email not confirmed/i.test(message))
+  return "Please verify your email first, or use Resend verification email below.";
+ return message||"Something went wrong. Please try again.";
+}
+$("resendVerification").onclick=async()=>{
+ const email=$("email").value.trim();
+ if(!email || !$("email").checkValidity()){showMessage("authMessage","Enter your email address first.","bad");return;}
+ $("resendVerification").disabled=true;
+ try{
+  const {error}=await db.auth.resend({type:"signup",email,options:{emailRedirectTo:SITE_URL}});
+  if(error)throw error;
+  showMessage("authMessage","If an unconfirmed account exists, a new verification email has been requested. Check your inbox and spam folder.","good");
+ }catch(error){showMessage("authMessage",authErrorMessage(error),"bad");}
+ finally{$("resendVerification").disabled=false;}
+};
+
+$("confirmRulesBtn").onclick=async()=>{
+ if(!$("confirmRules").checked){showMessage("rulesMessage","Check the box to accept the rules.","bad");return;}
+ $("confirmRulesBtn").disabled=true;
+ try{
+  const {error}=await db.rpc("accept_community_rules",{p_version:RULES_VERSION});
+  if(error)throw error;
+  await refresh();
+ }catch(error){showMessage("rulesMessage",authErrorMessage(error),"bad");}
+ finally{$("confirmRulesBtn").disabled=false;}
+};
+
 /* SESSION AND PROFILE */
-async function refresh(){
- const {data:{user:current}}=await db.auth.getUser();
+let refreshQueue=Promise.resolve();
+function refresh(){
+ const next=refreshQueue.catch(()=>{}).then(refreshSession);
+ refreshQueue=next;
+ return next;
+}
+async function refreshSession(){
+ const {data:sessionData,error:sessionError}=await db.auth.getSession();
+ if(sessionError)throw sessionError;
+ let current=null;
+ if(sessionData.session){
+  const result=await db.auth.getUser();
+  if(result.error)throw result.error;
+  current=result.data.user;
+ }
  user=current;
  $("authView").classList.toggle("hidden",!!user);
  $("pendingView").classList.add("hidden");
+ $("rulesView").classList.add("hidden");
  $("appView").classList.add("hidden");
  $("tabs").classList.add("hidden");
- if(!user)return;
+ if(!user){
+  if(callbackFailed)showMessage("authMessage","The verification link could not be used. Enter your email and request a fresh verification link, or sign in if already verified.","bad");
+  return;
+ }
+ if(!user.email_confirmed_at){
+  $("authView").classList.remove("hidden");
+  showMessage("authMessage","Please verify your email before continuing.","bad");
+  return;
+ }
 
  const {data,error}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();
  if(error)throw error;
@@ -346,7 +418,13 @@ async function refresh(){
   $("pendingView").querySelector("p").textContent="This account cannot currently access the community. Please contact an admin if you believe this is a mistake.";
   return;
  }
+ if(!profile.rules_accepted_at || profile.rules_version!==RULES_VERSION){
+  $("rulesView").classList.remove("hidden");
+  return;
+ }
  if(profile.account_status==="pending"){
+  $("pendingView").querySelector("h2").textContent="Your account is under review ♡";
+  $("pendingView").querySelector("p").textContent="Your email is verified. An admin must approve your account before you can post.";
   $("pendingView").classList.remove("hidden");
   return;
  }
@@ -365,7 +443,7 @@ async function refresh(){
 
  $("profileEmail").textContent=user.email||"";
  $("profileDisplay").value=profile.display_name||"";
- $("profileUsername").value=profile.username||"";
+ $("profileUsername").value=profile.username||String(user.user_metadata?.username||"");
  $("profileAvatar").value=profile.avatar_url||"";
 
  await loadAll();
@@ -378,7 +456,7 @@ async function loadAll(){
  if(admin())await loadAdmin();
 }
 
-$("pendingSignout").onclick=$("signout").onclick=async()=>{
+$("rulesSignout").onclick=$("pendingSignout").onclick=$("signout").onclick=async()=>{
  await db.auth.signOut();
  await refresh();
 };
@@ -831,9 +909,8 @@ async function loadAdmin(){
 
 async function setMemberStatus(id,status){
  try{
-  const {error}=await db.from("profiles").update({account_status:status}).eq("id",id);
+  const {error}=await db.rpc("admin_review_member",{p_target_user_id:id,p_decision:status});
   if(error)throw error;
-  await logAdmin("member_status",id+": "+status);
   await loadAdmin();
  }catch(error){errorMessage(error);}
 }
@@ -872,10 +949,19 @@ document.querySelectorAll(".tabs button").forEach(button=>{
 });
 
 /* START */
-db.auth.onAuthStateChange(()=>{
- setTimeout(()=>refresh().catch(errorMessage),0);
+function showRefreshError(error){
+ $("authView").classList.remove("hidden");
+ $("pendingView").classList.add("hidden");
+ $("rulesView").classList.add("hidden");
+ $("appView").classList.add("hidden");
+ $("tabs").classList.add("hidden");
+ showMessage("authMessage",authErrorMessage(error),"bad");
+}
+db.auth.onAuthStateChange(event=>{
+ if(["SIGNED_IN","SIGNED_OUT","USER_UPDATED"].includes(event))
+  setTimeout(()=>refresh().catch(showRefreshError),0);
 });
-refresh().catch(errorMessage);
+refresh().catch(showRefreshError);
 
 })();
 </script>
