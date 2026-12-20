@@ -62,7 +62,11 @@ button:disabled{opacity:.65;cursor:wait}
 .footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 @media(min-width:700px){.tabs{justify-content:center}}
 </style>
-</head>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#efb6d2"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><style>:root{color-scheme:light;--paper:#fff7fb;--card:#fff;--ink:#6b3156;--muted:#94647e;--accent:#b53e7c;--line:#edc6da}
+body{background:radial-gradient(ellipse at top,#fce0ef,transparent 65%),var(--paper)!important;color:var(--ink)!important;padding-bottom:100px;font-family:system-ui,-apple-system,sans-serif}header{background:linear-gradient(120deg,#fff1f7,#efb9d4)!important;border-bottom:1px solid var(--line);text-align:center}header h1,h1{font-family:Georgia,serif!important;letter-spacing:-1px;color:var(--ink)!important}.panel,.item,.post,.auth,.notice{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)!important;border-radius:20px!important;box-shadow:0 4px 18px #b2648b12!important}button:not(.secondary):not(.danger){background:var(--accent)!important;color:white!important}button.secondary{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}input,select,textarea{background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important}.tiny,.muted{color:var(--muted)!important}.tabs{position:fixed!important;bottom:0;top:auto!important;left:0;right:0;z-index:1000;display:flex;gap:3px!important;justify-content:center;background:var(--card)!important;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom))!important;overflow-x:auto;max-width:none!important;margin:0!important}.tabs button{font-size:10px!important;min-width:40px;flex:1 1 0;white-space:nowrap;padding:7px 4px!important;background:transparent!important;color:var(--muted)!important;border-radius:16px!important;box-shadow:none!important}.tabs button.active{background:#f9dce9!important;color:#8b305e!important}.tabs button span{display:block;font-size:20px}.hero{background:linear-gradient(135deg,#fbd9ea,#fff3f8)!important;padding:25px;border-radius:24px;color:#803c63}.hero h2{font:700 29px Georgia,serif}.ribbon{font-size:44px;color:#ad4b7f}.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.quick button{margin:0!important}.statsV2,.badgesV2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.statsV2>div,.badgeV2{text-align:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.statsV2 strong{display:block;font-size:24px;color:var(--accent)}.badgeV2 span{display:block;font-size:26px}.badgeV2.locked{opacity:.55}.v2bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.v2bar input,.v2bar select{flex:1;min-width:126px}.v2cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}.v2cols label{display:block}.shelfV2{padding:12px;border:1px solid var(--line);border-bottom:10px solid #d596b8;border-radius:20px;background:var(--paper);margin:14px 0}.shelfV2 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.photo-slot img{cursor:zoom-in}.stock-full,.stock-some{background:#d9f1de!important;color:#276442!important}.stock-low{background:#fff0c4!important;color:#835600!important}.stock-sold_out{background:#ffdae0!important;color:#96334b!important}.stock-old{background:#eee!important;color:#555!important}.profile-banner{font-size:52px;text-align:center;padding:24px;background:linear-gradient(100deg,#fbd8ed,#f7b8dc);border-radius:20px;color:#9b467c}.check{display:flex!important;align-items:center;gap:10px}.check input{width:auto!important}#storeMap{height:280px;background:var(--paper);border-radius:18px;overflow:hidden;z-index:1}#photoDialog{border:none;border-radius:20px;background:var(--card);padding:14px;max-width:92vw}#largePhoto{display:block;max-width:85vw;max-height:75vh;object-fit:contain;margin-top:8px}#photoDialog::backdrop{background:#201020bb}.hidden{display:none!important}
+html[data-theme=dark]{color-scheme:dark;--paper:#261623;--card:#35233a;--ink:#ffe1ef;--muted:#dbb5cc;--accent:#b84c8d;--line:#69445e}html[data-theme=lavender]{--paper:#f4efff;--card:#fff;--ink:#5c437d;--muted:#80679b;--accent:#8e66ba;--line:#e3d6f9}html[data-theme=matcha]{--paper:#f4faef;--ink:#3f6044;--muted:#587754;--accent:#5e8e68;--line:#d4e5cf}html[data-theme=berry]{--paper:#fff1f4;--ink:#762b41;--muted:#986078;--accent:#a52e5a;--line:#f2c2d2}html[data-theme=blueberry]{--paper:#eef4ff;--ink:#40578c;--muted:#647fa9;--accent:#5573ac;--line:#d7e3f7}html[data-theme=dark] body{background:var(--paper)!important}html[data-theme=dark] header{background:#44283e!important;color:var(--ink)}html[data-theme=dark] .hero{background:#603653!important;color:#ffe1ef}.shelfV2[data-style=wood]{border-bottom-color:#b78d6d}.shelfV2[data-style=lavender]{border-bottom-color:#b7a0dc}.shelfV2[data-style=cream]{border-bottom-color:#e3d6bc}.shelfV2[data-style=matcha]{border-bottom-color:#8baa8c}
+@media(max-width:500px){.tabs button{font-size:9px!important}.tabs button span{font-size:19px}.statsV2>div{padding:7px}.v2cols{grid-template-columns:repeat(2,minmax(0,1fr))}.badgesV2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
 <body>
 
 <header>
@@ -71,14 +75,7 @@ button:disabled{opacity:.65;cursor:wait}
  <p>Your local home for squishy finds, sightings and collectors.</p>
 </header>
 
-<nav id="tabs" class="tabs hidden">
- <button class="active" data-page="feed">♡ Community</button>
- <button data-page="stores">Stores</button>
- <button data-page="collection">Collection</button>
- <button data-page="wishlist">Wishlist</button>
- <button data-page="profile">Profile</button>
- <button id="adminTab" data-page="admin" class="hidden">Admin</button>
-</nav>
+<nav id="tabs" class="tabs hidden" aria-label="Main navigation"><button class=active data-page="home"><span>⌂</span>Home</button><button  data-page="stores"><span>⌖</span>Hunt</button><button  data-page="feed"><span>♧</span>Community</button><button  data-page="collection"><span>♡</span>Collection</button><button  data-page="wishlist"><span>☆</span>Wishlist</button><button  data-page="profile"><span>☺</span>Profile</button><button id=adminTab class=hidden data-page="admin"><span>⚙</span>Admin</button></nav>
 
 <main>
 <section id="authView" class="panel auth">
@@ -111,10 +108,10 @@ button:disabled{opacity:.65;cursor:wait}
   <label><input id="acceptRules" type="checkbox" style="width:auto"> I have read and agree to the community rules.</label>
  </div>
  <div class="actions"><button id="authSubmit">Sign in</button><button class="secondary" id="resendVerification">Resend verification email</button></div>
- <p id="authMessage" class="muted"></p>
+ <button class="secondary" id="forgotPassword">Forgot password?</button><p id="authMessage" class="muted"></p>
 </section>
 
-<section id="pendingView" class="panel hidden">
+<section class="panel hidden" id="resetView"><h2>Choose a new password</h2><input id="newPassword" type="password" autocomplete="new-password" minlength="8"><button class="secondary" id="saveNewPassword">Save password</button><p id="resetMessage"></p></section><section id="pendingView" class="panel hidden">
  <h2 class="title">Your account is under review ♡</h2>
  <p>Thank you for joining! New accounts are reviewed by an admin before posting access is enabled.</p>
  <p class="muted">You can sign out below.</p>
@@ -143,7 +140,9 @@ button:disabled{opacity:.65;cursor:wait}
 <section id="appView" class="hidden">
  <div id="statusNotice" class="notice hidden"></div>
 
- <section id="page-feed" class="page">
+ <div class="panel" id="globalSearchPanel"><label>Search Squishy HQ<input id="globalSearch" type="search" placeholder="Find squishies, stores, posts…"></label><div id="globalResults"></div></div>
+<section id="page-home" class="page"><div class="hero"><div class="ribbon">୨୧</div><h2 id="homeGreeting">Happy hunting!</h2><p>Greater Mankato · Your squishy collecting space</p><div class="quick"><button data-go="feed">Share a sighting</button><button data-go="stores">Explore stores</button></div></div><div class="panel"><div id="homeStats" class="statsV2"></div><div class="quick"><button class="secondary" data-go="stores">📍 Store map</button><button class="secondary" data-go="wishlist">💗 My DISO</button><button class="secondary" data-go="collection">🧸 My shelves</button><button class="secondary" data-go="notifications">🔔 Notifications <b id="unreadCount"></b></button></div></div><div class="panel"><h2>Recent sightings & restocks</h2><div id="homeRestocks"></div></div><div class="panel"><h2>Wishlist matches</h2><div id="homeMatches"></div></div><div class="panel"><h2>Announcements</h2><div id="homeAnnouncements"></div></div><div class="panel"><h2>Install Squishy HQ</h2><p>On iPhone, open this site in Safari and tap Share → Add to Home Screen.</p><button id="installApp" class="hidden">Install app</button></div></section>
+<section id="page-notifications" class="page hidden"><div class="panel"><h2>Notifications</h2><button class="secondary" id="markRead">Mark all read</button><p class="tiny">Updates appear when you open or refresh the app.</p><div id="notificationList"></div><button class="secondary" data-go="profile">Notification preferences</button></div></section><section id="page-feed" class="page hidden">
   <div class="panel">
    <div class="between">
     <h2 class="title">Community sightings</h2>
@@ -152,27 +151,22 @@ button:disabled{opacity:.65;cursor:wait}
    <p class="muted">Share a new find, restock update or question.</p>
    <div id="postComposer" class="hidden">
     <label>Post type</label>
-    <select id="postType">
-     <option value="sighting">Squishy sighting</option>
-     <option value="restock">Restock update</option>
-     <option value="question">Question</option>
-     <option value="other">Community post</option>
-    </select>
+    <label><select id="postType"><option value="sighting">Sighting</option><option value="restock">Restock</option><option value="looking_for">Identification / looking for</option><option value="collection">Collection showcase</option><option value="tip">Tip</option><option value="update">Discussion</option></select></label>
     <label>Title</label>
     <input id="postTitle" maxlength="100" placeholder="What did you find?">
     <label>Details</label>
     <textarea id="postContent" maxlength="2000" placeholder="Store, location, availability and details..."></textarea>
     <label>Store (optional)</label>
     <select id="postStore"><option value="">Choose a store</option></select>
-    <label for="postPhoto">Upload a photo (optional)</label>
-    <input id="postPhoto" type="file" accept="image/*" aria-describedby="postPhotoHint">
+    <div class="v2cols"><label>Stock status<select id="stockStatus"><option value="">Not a stock report</option><option value="full">Fully stocked</option><option value="some">Some available</option><option value="low">Low stock</option><option value="sold_out">Sold out</option><option value="unknown">Unknown</option></select></label><label>Price ($)<input id="postPrice" type="number" min="0" step=".01"></label><label>Aisle<input id="postAisle" type="text" maxlength="60"></label><label>Brand discussion<input id="postBrandGroup" type="text" maxlength="60"></label></div><label>Poll choices (optional, one per line)<textarea id="pollOptions" rows="3" maxlength="250"></textarea></label><div id="announcementField" class="hidden"><label class="check"><input id="postAnnouncement" type="checkbox">Staff announcement</label></div><label for="postPhoto">Upload up to 5 photos (optional)</label>
+    <input id="postPhoto" multiple type="file" accept="image/*" aria-describedby="postPhotoHint">
     <p class="tiny" id="postPhotoHint">Choose from your photo library or camera. Shared with eligible community members; avoid faces, addresses and personal details.</p>
     <div class="photo-choice hidden" id="postPhotoChoice"><img id="postPhotoPreview" alt="Selected photo" class="hidden"><div class="row"><span class="tiny" id="postPhotoName"></span><button type="button" class="secondary small" id="postPhotoClear">Clear selection</button></div></div>
-    <div class="actions"><button id="publishPost">Share with community</button></div>
+    <div class="actions"><button id="publishPost">Share with community</button><button class="secondary" id="saveDraft">Save draft</button><button class="secondary" id="clearDraft">Clear draft</button><p class="tiny" id="draftStatus" role="status"></p></div>
    </div>
    <div id="postingLocked" class="notice">Posting unlocks after an admin approves your account.</div>
   </div>
-  <div id="feedList"></div>
+  <div class="v2bar"><input id="feedSearch" type="search" placeholder="Search community"><label><select id="feedFilter"><option value="all">All posts</option><option value="sighting">Sightings</option><option value="restock">Restocks</option><option value="looking_for">Identification</option><option value="collection">Showcases</option><option value="gallery">Photo gallery</option><option value="polls">Polls</option><option value="saved">Saved posts</option><option value="announcements">Announcements</option></select></label><select id="brandFilter"><option value="">All brands</option></select></div><div id="feedList"></div><div class="panel"><h2>Member showcases</h2><div id="showcaseList"></div></div>
  </section>
 
  <section id="page-stores" class="page hidden">
@@ -185,10 +179,10 @@ button:disabled{opacity:.65;cursor:wait}
     <label>City</label><input id="storeCity" value="Mankato">
     <label>Website</label><input id="storeWebsite" placeholder="https://...">
     <label>Notes</label><textarea id="storeNotes"></textarea>
-    <button id="addStore">Add store</button>
+    <label>Public store latitude (optional)<input id="storeLat" type="number" step="any"></label><label>Public store longitude (optional)<input id="storeLng" type="number" step="any"></label><button id="addStore">Add store</button>
    </div>
   </div>
-  <div id="storeList" class="grid"></div>
+  <div class="panel"><div class="v2bar"><input id="storeSearch" type="search" placeholder="Find a store or squishy"><label><select id="storeFilter"><option value="all">All stores</option><option value="favorites">Favorite stores</option><option value="available">Available</option><option value="sold_out">Sold out</option></select></label></div><div id="storeMap"></div><p class="tiny">Public store locations only; no live member locations.</p><h3>Plan a hunting route</h3><div id="routeList"></div><button class="secondary" id="openRoute">Open route in Maps</button></div><div id="storeList" class="grid"></div>
  </section>
 
  <section id="page-collection" class="page hidden">
@@ -203,9 +197,9 @@ button:disabled{opacity:.65;cursor:wait}
     <input id="collectionPhoto" type="file" accept="image/*" aria-describedby="collectionPhotoHint">
     <p class="tiny" id="collectionPhotoHint">This collection photo is private to your account.</p>
     <div class="photo-choice hidden" id="collectionPhotoChoice"><img id="collectionPhotoPreview" alt="Selected photo" class="hidden"><div class="row"><span class="tiny" id="collectionPhotoName"></span><button type="button" class="secondary small" id="collectionPhotoClear">Clear selection</button></div></div>
-   <button id="addCollection">Add to collection</button>
+   <details><summary>More squishy details</summary><div class="v2cols"><label>Nickname<input id="col_nickname" type="text" ></label><label>Series<input id="col_series" type="text" ></label><label>Color<input id="col_color" type="text" ></label><label>Scent<input id="col_scent" type="text" ></label><label>Texture<input id="col_texture" type="text" ></label><label>Store purchased from<input id="col_purchased_store" type="text" ></label><label>Shelf name<input id="col_shelf" type="text" ></label><label>Purchase date<input id="col_purchased_on" type="date" ></label><label>Price per item ($)<input id="col_purchase_price" type="number" min="0" step=".01"></label><label>Quantity<input id="col_quantity" type="number" min="1" max="999" value="1"></label></div><label>Private notes<textarea id="col_notes" maxlength="1000"></textarea></label><label class="check"><input id="col_favorite" type="checkbox">Favorite</label></details><button id="addCollection">Add to collection</button><button class="secondary" id="cancelCollection">Cancel edit</button>
   </div>
-  <div id="collectionList" class="grid"></div>
+  <div class="panel"><h2>Collecting recap</h2><div class="statsV2" id="collectionStats"></div><div id="spendingRecap"></div><h3>Decorate my shelves</h3><label>Shelf style<select id="shelfStyle"><option value="rose">Pink</option><option value="wood">Wood</option><option value="lavender">Lavender</option><option value="cream">Cream</option><option value="matcha">Matcha</option></select></label><label>Decoration<select id="shelfDecoration"><option value="bows">Bows</option><option value="stars">Stars</option><option value="flowers">Flowers</option><option value="hearts">Hearts</option><option value="none">None</option></select></label><button class="secondary" id="saveShelf">Save shelf style</button></div><div class="v2bar"><input id="collectionSearch" type="search" placeholder="Search collection"><label><select id="collectionSort"><option value="recent">Newest</option><option value="name">Name A–Z</option><option value="brand">Brand</option><option value="favorite">Favorites first</option></select></label><label><select id="collectionFilter"><option value="all">All items</option><option value="favorites">Favorites</option></select></label></div><div id="collectionList"></div>
  </section>
 
  <section id="page-wishlist" class="page hidden">
@@ -213,9 +207,9 @@ button:disabled{opacity:.65;cursor:wait}
    <h2 class="title">My wishlist</h2>
    <label>Item name</label><input id="wishName" placeholder="Squishy you want">
    <label>Notes</label><textarea id="wishNotes" placeholder="Color, size or other details"></textarea>
-   <button id="addWish">Add to wishlist</button>
+   <label>Brand<input id="wish_brand" type="text" ></label><label>Priority<select id="wish_priority"><option value="normal">Normal</option><option value="high">High priority</option><option value="diso">DISO</option></select></label><div class="v2cols"><label>Min price ($)<input id="wish_min_price" type="number" min="0" step=".01"></label><label>Max price ($)<input id="wish_max_price" type="number" min="0" step=".01"></label></div><label>Private wishlist photo<input id="wishPhoto" type="file" accept="image/*"></label><button id="addWish">Add to wishlist</button><button class="secondary" id="cancelWish">Cancel edit</button>
   </div>
-  <div id="wishlistList"></div>
+  <div class="v2bar"><input id="wishSearch" type="search" placeholder="Search wishlist"><label><select id="wishFilter"><option value="all">All priorities</option><option value="diso">DISO only</option><option value="high">High priority</option></select></label></div><div id="wishlistList"></div>
  </section>
 
  <section id="page-profile" class="page hidden">
@@ -224,18 +218,18 @@ button:disabled{opacity:.65;cursor:wait}
    <p id="profileEmail" class="muted"></p>
    <label>Display name</label><input id="profileDisplay">
    <label>Username</label><input id="profileUsername">
-   <div id="currentProfilePhoto" class="profile-photo-current"></div>
+   <div id="profileBanner" class="profile-banner">୨୧</div><div id="currentProfilePhoto" class="profile-photo-current"></div>
    <label for="profileAvatar">Upload a profile photo (optional)</label>
     <input id="profileAvatar" type="file" accept="image/*" aria-describedby="profileAvatarHint">
     <p class="tiny" id="profileAvatarHint">Your profile photo is visible to you and authorized admins. Choose a squishy or another non-identifying image.</p>
     <div class="photo-choice hidden" id="profileAvatarChoice"><img id="profileAvatarPreview" alt="Selected photo" class="hidden"><div class="row"><span class="tiny" id="profileAvatarName"></span><button type="button" class="secondary small" id="profileAvatarClear">Clear selection</button></div></div>
    <label id="removeProfileAvatarLabel" class="hidden"><input id="removeProfileAvatar" type="checkbox" style="width:auto"> Remove current profile photo</label>
    <button id="saveProfile">Save profile</button>
-   <div class="actions"><button id="signout" class="secondary">Sign out</button></div>
+   <div class="actions"><p id="anniversaryText"></p><button id="signout" class="secondary">Sign out</button></div>
   </div>
   <div class="panel">
    <h3 class="title">My account notices</h3>
-   <div id="myActions"></div>
+   <div id="myActions"></div></div><div class="panel"><h2>Customize your profile</h2><label>Color theme<select id="profileTheme"><option value="pink">Pink coquette</option><option value="dark">Dark mode</option><option value="lavender">Lavender</option><option value="berry">Berry</option><option value="matcha">Matcha</option><option value="blueberry">Blueberry</option></select></label><label>Profile banner<select id="bannerStyle"><option value="bows">Bows</option><option value="flowers">Flowers</option><option value="stars">Stars</option><option value="hearts">Hearts</option><option value="plain">Plain</option></select></label><label>Seasonal decorations<select id="seasonalStyle"><option value="none">None</option><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn">Autumn</option><option value="winter">Winter</option></select></label><label>Bio (avoid private information)<textarea id="profileBio" maxlength="300"></textarea></label><label>Favorite brands<input id="profileBrands" type="text" maxlength="180"></label><button class="secondary" id="savePreferences">Save customization</button></div><div class="panel"><h2>Achievements & milestones</h2><div class="badgesV2" id="achievementGrid"></div></div><div class="panel"><h2>Profile privacy</h2><p>Your profile, collection photos, prices and notes are private by default. Share only your nickname, optional bio, brands and item names with approved members.</p><label class="check"><input id="publishShowcase" type="checkbox">Share my profile snapshot</label><label class="check"><input id="includeShowcaseItems" type="checkbox">Include collection names</label><button class="secondary" id="saveShowcase">Save privacy choices</button></div><div class="panel"><h2>Notification preferences</h2><label class="check"><input id="notifyRestock" type="checkbox">Favorite-store restocks</label><label class="check"><input id="notifyWishlist" type="checkbox">Wishlist matches</label><label class="check"><input id="notifyAnnouncements" type="checkbox">Announcements</label><button class="secondary" id="saveNotifications">Save preferences</button></div><div class="panel"><h2>Muted and blocked members</h2><div id="filterList"></div></div><div class="panel"><h2>Suggest a feature</h2><textarea id="feedbackMessage" maxlength="1000" placeholder="Send private feedback to the admin team"></textarea><button id="sendFeedback">Send feedback</button><div id="myFeedback"></div>
   </div>
  </section>
 
@@ -254,12 +248,12 @@ button:disabled{opacity:.65;cursor:wait}
   <div class="panel"><h3>Community reports</h3><div id="reportList"></div></div>
   <div class="panel"><h3>Moderation history</h3><div id="moderationList"></div></div>
   <div class="panel"><h3>Appeals</h3><div id="appealList"></div></div>
-  <div class="panel"><h3>Admin activity</h3><div id="activityList"></div></div>
+  <div class="panel"><h3>Admin activity</h3><div id="activityList"></div><h3>Member feedback inbox</h3><div id="feedbackInbox"></div></div>
  </section>
 </section>
 
 <div class="footer">Made with ♡ for Greater Mankato squishy hunters</div>
-</main>
+<dialog id="photoDialog"><button class="secondary" id="closePhoto">Close</button><img id="largePhoto" alt="Enlarged photo"></dialog></main>
 
 <script>
 (() => {
@@ -460,7 +454,7 @@ function renderCurrentProfilePhoto(){
 }
 function resetPhotoSession(){
  photoInputs.forEach(clearSelectedPhoto);
- ["feedList","collectionList","currentProfilePhoto"].forEach(id=>{
+ ["feedList","collectionList","currentProfilePhoto","wishlistList"].forEach(id=>{
   const root=$(id);releasePhotoScope(root);root.innerHTML="";
  });
  $("removeProfileAvatar").checked=false;
@@ -588,6 +582,8 @@ async function refreshSession(){
  $("rulesView").classList.add("hidden");
  $("appView").classList.add("hidden");
  $("tabs").classList.add("hidden");
+ $("resetView").classList.add("hidden");
+ if(recovery&&user){$("resetView").classList.remove("hidden");return;}
  if(!user){
   if(callbackFailed)showMessage("authMessage","The verification link could not be used. Enter your email and request a fresh verification link, or sign in if already verified.","bad");
   return;
@@ -1086,7 +1082,7 @@ async function loadAdmin(){
  document.querySelectorAll("[data-report-status]").forEach(button=>{
   button.onclick=async()=>{
    try{
-    const {error}=await db.from("reports").update({status:button.dataset.status}).eq("id",button.dataset.reportStatus);
+    const {error}=await db.rpc("staff_update_report",{p_report_id:button.dataset.reportStatus,p_status:button.dataset.status});
     if(error)throw error;
     await logAdmin("report_status",button.dataset.reportStatus+": "+button.dataset.status);
     await loadAdmin();
@@ -1099,25 +1095,8 @@ async function loadAdmin(){
     const id=button.dataset.appealStatus;
     const status=button.dataset.status;
     const staff_notes=$("appeal-notes-"+id).value.trim()||null;
-    const {error}=await db.from("appeals").update({status,staff_notes}).eq("id",id);
+    const {error}=await db.rpc("admin_review_appeal",{p_appeal_id:id,p_status:status,p_staff_notes:staff_notes});
     if(error)throw error;
-
-    if(status==="reversed"){
-     const appeal=appeals.find(a=>a.id===id);
-     if(appeal){
-      const {data:action}=await db.from("moderation_actions")
-       .select("member_id,action_type").eq("id",appeal.action_id).maybeSingle();
-      if(action){
-       const {error:actionError}=await db.from("moderation_actions")
-        .update({status:"reversed"}).eq("id",appeal.action_id);
-       if(actionError)throw actionError;
-       const {error:profileError}=await db.from("profiles")
-        .update({account_status:"approved"}).eq("id",action.member_id);
-       if(profileError)throw profileError;
-      }
-     }
-    }
-    await logAdmin("appeal_review",id+": "+status);
     await loadAdmin();
    }catch(error){errorMessage(error);}
   };
@@ -1136,33 +1115,209 @@ async function moderateMember(member_id,action_type){
  const reason=prompt("Reason for this moderation action:");
  if(!reason)return;
  const details=prompt("Additional details (optional):")||null;
- const duration=action_type==="warning"?null:(prompt("Duration (for example: 7 days or indefinite):")||"Indefinite");
+ const duration=action_type==="warning"?null:(prompt("Duration (1 day, 1 week, 1 month, 1 year, or indefinite):")||"indefinite");
  try{
-  const {error}=await db.from("moderation_actions").insert({
-   member_id,
-   staff_id:user.id,
-   action_type,
-   reason,
-   details,
-   duration
-  });
+  const {error}=await db.rpc("admin_apply_moderation",{p_target_user_id:member_id,p_action_type:action_type,p_reason:reason,p_details:details,p_duration:duration});
   if(error)throw error;
-
-  const account_status=action_type==="warning"?"approved":
-   action_type==="posting_suspension"?"posting_suspended":"fully_suspended";
-
-  const {error:profileError}=await db.from("profiles")
-   .update({account_status}).eq("id",member_id);
-  if(profileError)throw profileError;
-
-  await logAdmin(action_type,member_id+": "+reason);
   await loadAdmin();
  }catch(error){errorMessage(error);}
 }
 
+/* Squishy HQ 2.0 */
+let postsV2=[],commentsV2=[],collectionV2=[],wishesV2=[],settingsV2={},favoritesV2=[],filtersV2=[],interactionsV2=[],votesV2=[],showcasesV2=[],feedbackV2=[],countsV2={},namesV2={},routeV2=[],mapV2=null,layerV2=null,editingPost=null,editingCol=null,editingWish=null,replyTargets={},draftTimer=null,installEvent=null,recovery=callbackParams.get("type")==="recovery";
+const val=id=>$(id).value.trim(), opt=id=>val(id)||null, number=id=>val(id)===""?null:Number(val(id));
+const norm=x=>String(x??"").toLowerCase().trim(), contains=(q,...values)=>values.some(x=>norm(x).includes(norm(q)));
+const money=n=>n==null?"":Number(n).toLocaleString("en-US",{style:"currency",currency:"USD"});
+const qty=x=>Number(x.quantity||1), total=xs=>xs.reduce((n,x)=>n+qty(x),0);
+const empty=t=>'<p class="empty">'+esc(t)+'</p>';
+const card=(title,body)=>'<article class="item"><h3>'+esc(title)+'</h3>'+body+'</article>';
+const btn=(label,attr,id,cls="secondary small")=>'<button class="'+cls+'" data-'+attr+'="'+esc(id)+'">'+esc(label)+'</button>';
+const on=(attr,fn)=>document.querySelectorAll("[data-"+attr+"]").forEach(el=>el.onclick=()=>run(()=>fn(el.getAttribute("data-"+attr),el)));
+const run=async fn=>{try{await fn()}catch(e){errorMessage(e)}};
+async function must(p){const r=await p;if(r.error)throw r.error;return r.data;}
+const photoList=p=>[...new Set([...(p.photo_paths||[]),p.photo_url].filter(validPhotoPath))];
+const fresh=p=>Date.now()-new Date(p.created_at).getTime()<48*3600000;
+const statusLabel=p=>({full:"Fully stocked",some:"Some available",low:"Low stock",sold_out:"Sold out",unknown:"Unknown"}[p?.stock_status]||"No recent stock report");
+const stockClass=p=>p&&p.stock_status?"stock-"+p.stock_status:"stock-old";
+const lastStock=id=>postsV2.find(p=>p.store_id===id&&p.stock_status&&fresh(p));
+const storeName=id=>stores.find(s=>s.id===id)?.name||"";
+const allowedUrl=s=>{try{const u=new URL(s);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}};
+const author=id=>namesV2[id]?.username?"@"+namesV2[id].username:"Community member";
+function matches(w,p){return fresh(p)&&p.stock_status!=="sold_out"&&["sighting","restock"].includes(p.post_type)&&norm(w.item_name)&&contains(w.item_name,p.title,p.content)&&(!w.brand||contains(w.brand,p.title,p.content,p.brand_group))&&(p.price==null||((w.min_price==null||Number(p.price)>=Number(w.min_price))&&(w.max_price==null||Number(p.price)<=Number(w.max_price))));}
+function go(page){showPage(page);window.scrollTo(0,0);if(page==="stores")setTimeout(renderMap,80);if(page==="home")renderHome();}
+function hydrateSettings(){
+ const fields={profileTheme:"theme",shelfStyle:"shelf_style",shelfDecoration:"shelf_decoration",bannerStyle:"banner",seasonalStyle:"seasonal",profileBio:"bio",profileBrands:"favorite_brands"};
+ Object.entries(fields).forEach(([id,key])=>{if(settingsV2[key]!=null)$(id).value=settingsV2[key];else if($(id).tagName==="SELECT")$(id).selectedIndex=0;else $(id).value="";});
+ ["notifyRestock","notifyWishlist","notifyAnnouncements"].forEach((id,i)=>$(id).checked=settingsV2[["notify_restock","notify_wishlist","notify_announcements"][i]]!==false);
+ const shared=showcasesV2.find(x=>x.member_id===user.id);$("publishShowcase").checked=!!shared?.published;$("includeShowcaseItems").checked=!!shared?.items?.length;
+ document.documentElement.dataset.theme=settingsV2.theme||"pink";
+ const symbol={bows:"୨୧",flowers:"✿",stars:"✦",hearts:"♡",plain:""}[settingsV2.banner||"bows"];
+ const season={spring:"🌷",summer:"☀",autumn:"🍂",winter:"❄",none:""}[settingsV2.seasonal||"none"];
+ $("profileBanner").textContent=symbol+" "+season;
+ $("anniversaryText").textContent="Member since "+new Date(profile.created_at).toLocaleDateString();
+}
+async function saveSettings(patch){settingsV2=await must(db.from("hq_member_settings").upsert({member_id:user.id,...patch},{onConflict:"member_id"}).select().single());}
+async function loadV2State(){
+ const uid=user.id,a=await Promise.all([
+ db.from("hq_member_settings").select("*").eq("member_id",uid).maybeSingle(),
+ db.from("hq_favorite_stores").select("*").eq("member_id",uid),
+ db.from("hq_member_filters").select("*").eq("member_id",uid),
+ db.from("hq_post_interactions").select("*").eq("member_id",uid),
+ db.from("hq_poll_votes").select("*").eq("member_id",uid),
+ db.from("hq_showcases").select("*").limit(100),
+ db.from("hq_feedback").select("*").order("created_at",{ascending:false}).limit(100)]);
+ if(user?.id!==uid)return;
+ a.forEach(x=>{if(x.error)console.warn("Feature load",x.error.message)});
+ [settingsV2,favoritesV2,filtersV2,interactionsV2,votesV2,showcasesV2,feedbackV2]=a.map((x,i)=>x.data||(i===0?{}:[]));hydrateSettings();
+}
+function resetV2(){postsV2=[];commentsV2=[];collectionV2=[];wishesV2=[];settingsV2={};favoritesV2=[];filtersV2=[];interactionsV2=[];votesV2=[];showcasesV2=[];feedbackV2=[];countsV2={};namesV2={};routeV2=[];editingPost=null;editingCol=null;editingWish=null;replyTargets={};clearTimeout(draftTimer);if(mapV2){mapV2.remove();mapV2=null;layerV2=null;}document.documentElement.dataset.theme="pink";["homeRestocks","homeMatches","homeAnnouncements","globalResults","notificationList","storeList","routeList","achievementGrid","filterList","showcaseList","myFeedback","feedbackInbox","spendingRecap","collectionStats","homeStats"].forEach(id=>$(id).innerHTML="");["globalSearch","feedSearch","storeSearch","collectionSearch","wishSearch","profileBio","profileBrands","feedbackMessage"].forEach(id=>$(id).value="");clearComposer();clearCollection();clearWish();$("photoDialog").close();$("largePhoto").removeAttribute("src");showPage("home");}
+function renderHome(){
+ if(!user||!profile)return;
+ $("homeGreeting").textContent="Happy hunting, "+(profile.username||"collector")+"! ♡";
+ $("homeStats").innerHTML=[["Collected",total(collectionV2)],["Wishlist",wishesV2.length],["Favorite stores",favoritesV2.length]].map(([k,v])=>'<div><strong>'+v+'</strong>'+k+'</div>').join("");
+ const rest=postsV2.filter(p=>["restock","sighting"].includes(p.post_type)&&fresh(p)).slice(0,6);
+ const summary=p=>card(p.title,'<p class="tiny">'+esc(storeName(p.store_id))+' · '+esc(date(p.created_at))+'</p>'+btn("View community","jump-post",p.id));
+ $("homeRestocks").innerHTML=rest.map(summary).join("")||empty("No recent sightings yet.");
+ const mm=postsV2.filter(p=>wishesV2.some(w=>matches(w,p))).slice(0,6);
+ $("homeMatches").innerHTML=mm.map(summary).join("")||empty("Add items to your wishlist to find matches.");
+ $("homeAnnouncements").innerHTML=postsV2.filter(p=>p.is_announcement).slice(0,3).map(summary).join("")||empty("No announcements.");
+ renderNotifications();renderAchievements();on("jump-post",id=>{go("feed");$("feedSearch").value=postsV2.find(p=>p.id===id)?.title||"";$("feedFilter").value="all";$("brandFilter").value="";renderFeed();});
+}
+function renderNotifications(){
+ const list=postsV2.flatMap(p=>{let labels=[];if(p.is_announcement&&settingsV2.notify_announcements!==false)labels.push("Announcement");if(fresh(p)&&p.post_type==="restock"&&p.stock_status!=="sold_out"&&settingsV2.notify_restock!==false&&favoritesV2.some(x=>x.store_id===p.store_id))labels.push("Favorite store restock");if(settingsV2.notify_wishlist!==false&&wishesV2.some(w=>matches(w,p)))labels.push("Wishlist match");return labels.length?[{p,labels}]:[]});
+ const unread=list.filter(x=>!settingsV2.notifications_read_at||new Date(x.p.created_at)>new Date(settingsV2.notifications_read_at)).length;
+ $("unreadCount").textContent=unread?String(unread):"";
+ $("notificationList").innerHTML=list.map(({p,labels})=>card(p.title,'<span class="pill">'+esc(labels.join(" · "))+'</span><p class="tiny">'+esc(date(p.created_at))+'</p>'+btn("View","jump-post",p.id))).join("")||empty("You're all caught up.");
+}
+$("markRead").onclick=()=>run(async()=>{await saveSettings({notifications_read_at:new Date().toISOString()});renderHome();});
+function globalSearch(){const q=val("globalSearch");if(!q){$("globalResults").innerHTML="";return;}const results=[...stores.filter(x=>contains(q,x.name,x.address)).map(x=>["stores",x.name]),...postsV2.filter(x=>contains(q,x.title,x.content,x.brand_group)).map(x=>["feed",x.title]),...collectionV2.filter(x=>contains(q,x.item_name,x.nickname,x.brand)).map(x=>["collection",x.item_name]),...wishesV2.filter(x=>contains(q,x.item_name,x.brand)).map(x=>["wishlist",x.item_name])].slice(0,20);
+ $("globalResults").innerHTML=results.map(([page,title])=>'<button class="secondary small" data-search-page="'+page+'" data-search-text="'+esc(title)+'">'+esc(title)+' · '+page+'</button>').join("")||empty("No matches.");
+ on("search-page",(page,el)=>{const id={stores:"storeSearch",feed:"feedSearch",collection:"collectionSearch",wishlist:"wishSearch"}[page];$(id).value=el.dataset.searchText;go(page);({stores:renderStores,feed:renderFeed,collection:renderCollection,wishlist:renderWishlist}[page])();$("globalSearch").value="";$("globalResults").innerHTML="";});}
+$("globalSearch").oninput=globalSearch;
+function renderAchievements(){
+ if(!profile||!user)return;
+ const own=postsV2.filter(p=>p.author_id===user.id), help=own.reduce((n,p)=>n+Number(countsV2[p.id]?.helpful||0),0), year=new Date(profile.created_at);year.setFullYear(year.getFullYear()+1);
+ const badges=[["🔎","First Finder",own.some(p=>["sighting","restock"].includes(p.post_type))],["🧸","Shelf Scout",total(collectionV2)>=5],["🤝","Helping Hand",commentsV2.some(c=>c.author_id===user.id)],["🎀","Trusted Hunter",own.filter(p=>p.stock_status).length>=5],["📷","Photographer",own.some(p=>photoList(p).length)],["💗","Collector",total(collectionV2)>=20],["🌷","Founding Member",new Date(profile.created_at)<new Date("2026-12-17")],["⭐","Community Hero",help>=10],["🎂","One Year Anniversary",new Date()>=year]];
+ $("achievementGrid").innerHTML=badges.map(([icon,title,earned])=>'<div class="badgeV2 '+(earned?"":"locked")+'"><span>'+icon+'</span><strong>'+title+'</strong><p class="tiny">'+(earned?"Earned":"Not yet earned")+'</p></div>').join("");
+}
+loadStores=async()=>{stores=await must(db.from("stores").select("*").order("name"))||[];const selected=$("postStore").value;$("postStore").innerHTML='<option value="">Choose a store</option>'+stores.map(s=>'<option value="'+s.id+'">'+esc(s.name)+'</option>').join("");$("postStore").value=selected;$("storeAdminForm").classList.toggle("hidden",!admin());renderStores();};
+function renderStores(){
+ const q=val("storeSearch"),f=val("storeFilter"),list=stores.filter(s=>{const st=lastStock(s.id);return (!q||contains(q,s.name,s.address,s.notes)||postsV2.some(p=>p.store_id===s.id&&fresh(p)&&contains(q,p.title,p.content)))&&(f==="all"||f==="favorites"&&favoritesV2.some(x=>x.store_id===s.id)||f==="available"&&["full","some","low"].includes(st?.stock_status)||f==="sold_out"&&st?.stock_status==="sold_out");});
+ $("storeList").innerHTML=list.map(s=>{const p=lastStock(s.id),fav=favoritesV2.some(x=>x.store_id===s.id),url=allowedUrl(s.website);return card(s.name,'<span class="pill '+stockClass(p)+'">'+esc(statusLabel(p))+'</span><p class="tiny">'+esc([s.address,s.city].filter(Boolean).join(", "))+'</p>'+(p?'<p>Last checked '+esc(date(p.created_at))+' · '+esc(p.title)+(p.aisle?' · Aisle '+esc(p.aisle):'')+(p.price!=null?' · '+money(p.price):'')+'</p>':'<p class="tiny">Stock reports expire after 48 hours.</p>')+(s.notes?'<p>'+esc(s.notes)+'</p>':'')+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Store website</a>':'')+'<div class="actions">'+btn(fav?"♥ Favorited":"♡ Favorite","favorite-store",s.id)+btn(routeV2.includes(s.id)?"Remove stop":"Add to route","route-store",s.id)+(canPost()?btn("Report sold out","soldout",s.id):"")+(admin()?btn("Delete store","delete-store",s.id,"danger small"):"")+'</div>');}).join("")||empty("No stores match. An admin can add public stores.");
+ on("favorite-store",async id=>{if(favoritesV2.some(x=>x.store_id===id)){await must(db.from("hq_favorite_stores").delete().eq("member_id",user.id).eq("store_id",id));favoritesV2=favoritesV2.filter(x=>x.store_id!==id);}else{await must(db.from("hq_favorite_stores").insert({member_id:user.id,store_id:id}));favoritesV2.push({store_id:id});}renderStores();renderHome();});
+ on("soldout",id=>{go("feed");$("postStore").value=id;$("postType").value="sighting";$("stockStatus").value="sold_out";$("postTitle").focus();$("postTitle").placeholder="Which squishy is sold out?";});
+ on("delete-store",async id=>{if(!confirm("Delete this store?"))return;await must(db.from("stores").delete().eq("id",id));await loadStores();});
+ $("routeList").innerHTML=routeV2.map((id,i)=>'<div class="row"><strong>'+String(i+1)+'. '+esc(storeName(id))+'</strong>'+btn("↑","route-up",id)+btn("Remove","route-store",id)+'</div>').join("")||empty("Add stores to plan a route.");
+ on("route-store",id=>{if(routeV2.includes(id))routeV2=routeV2.filter(x=>x!==id);else if(routeV2.length<9)routeV2.push(id);else throw Error("Choose up to 9 stores.");renderStores()});
+ on("route-up",id=>{const i=routeV2.indexOf(id);if(i>0){[routeV2[i-1],routeV2[i]]=[routeV2[i],routeV2[i-1]];renderStores();}});
+ if(!$("page-stores").classList.contains("hidden"))renderMap();
+}
+function renderMap(){const el=$("storeMap");if(!window.L){el.textContent="Map unavailable. Use the store list below.";return;}const locations=stores.filter(s=>s.latitude!=null&&s.longitude!=null);if(!mapV2){mapV2=L.map(el).setView([44.164,-93.999],12);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors",maxZoom:19}).addTo(mapV2);}if(layerV2)layerV2.remove();layerV2=L.layerGroup().addTo(mapV2);locations.forEach(s=>{const popup=document.createElement("div");popup.textContent=s.name+" — "+statusLabel(lastStock(s.id));L.circleMarker([s.latitude,s.longitude],{radius:9,color:"#8c4770",fillColor:({full:"#3c9c63",some:"#3c9c63",low:"#e1a932",sold_out:"#d85168"}[lastStock(s.id)?.stock_status]||"#a6a1aa"),fillOpacity:.85}).bindPopup(popup).addTo(layerV2);});if(locations.length)mapV2.fitBounds(locations.map(s=>[s.latitude,s.longitude]),{padding:[25,25],maxZoom:15});mapV2.invalidateSize();}
+$("openRoute").onclick=()=>run(()=>{const list=routeV2.map(id=>stores.find(s=>s.id===id)).filter(Boolean);if(!list.length)throw Error("Add a store first.");const address=s=>[s.name,s.address,s.city,"MN"].filter(Boolean).join(", ");const params=new URLSearchParams({api:"1",destination:address(list.at(-1)),travelmode:"driving"});if(list.length>1)params.set("origin",address(list[0]));if(list.length>2)params.set("waypoints",list.slice(1,-1).map(address).join("|"));window.open("https://www.google.com/maps/dir/?"+params,"_blank","noopener,noreferrer");});
+$("addStore").onclick=()=>run(async()=>{const name=val("storeName"),latitude=number("storeLat"),longitude=number("storeLng");if(!name)throw Error("Enter a store name.");if((latitude==null)!==(longitude==null)||latitude!=null&&(Math.abs(latitude)>90||Math.abs(longitude)>180))throw Error("Enter valid public store coordinates or leave both blank.");await must(db.from("stores").insert({name,address:opt("storeAddress"),city:opt("storeCity")||"Mankato",website:allowedUrl(val("storeWebsite"))||null,notes:opt("storeNotes"),latitude,longitude}));["storeName","storeAddress","storeWebsite","storeNotes","storeLat","storeLng"].forEach(id=>$(id).value="");await loadStores();});
+$("storeSearch").oninput=renderStores;$("storeFilter").onchange=renderStores;
+loadFeed=async()=>{
+ postsV2=await must(db.from("posts").select("*").eq("is_removed",false).order("created_at",{ascending:false}).limit(150))||[];
+ commentsV2=postsV2.length?await must(db.from("comments").select("*").in("post_id",postsV2.map(p=>p.id)).eq("is_removed",false).order("created_at"))||[]:[];
+ const ids=[...new Set([...postsV2.map(p=>p.author_id),...commentsV2.map(c=>c.author_id)])];namesV2={};
+ if(ids.length){const r=await db.rpc("get_public_profiles",{p_profile_ids:ids});if(!r.error)(r.data||[]).forEach(x=>namesV2[x.id]=x);}
+ const r=await db.rpc("hq_post_counts");countsV2={};if(!r.error)(r.data||[]).forEach(x=>countsV2[x.post_id]=x);
+ const b=$("brandFilter").value;$("brandFilter").innerHTML='<option value="">All brands</option>'+[...new Set(postsV2.map(p=>p.brand_group).filter(Boolean))].sort().map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");$("brandFilter").value=b;
+ renderFeed();renderStores();renderHome();
+};
+function renderFeed(){
+ const q=val("feedSearch"),f=val("feedFilter"),brand=val("brandFilter");
+ let list=postsV2.filter(p=>(!q||contains(q,p.title,p.content,p.brand_group,storeName(p.store_id)))&&(!brand||p.brand_group===brand)&&(f==="all"||f===p.post_type||f==="polls"&&(p.poll_options||[]).length||f==="saved"&&interactionsV2.some(x=>x.post_id===p.id&&x.saved)||f==="gallery"&&photoList(p).length||f==="announcements"&&p.is_announcement));
+ releasePhotoScope($("feedList"));$("feedList").innerHTML=list.map(p=>{
+ const mine=p.author_id===user.id, interaction=interactionsV2.find(x=>x.post_id===p.id)||{},c=countsV2[p.id]||{},cs=commentsV2.filter(x=>x.post_id===p.id),v=votesV2.find(x=>x.post_id===p.id),poll=(p.poll_options||[]);
+ return '<article class="post"><div class="between"><span class="pill">'+esc(p.is_announcement?"Announcement":p.post_type.replaceAll("_"," "))+'</span><span class="tiny">'+esc(date(p.created_at))+'</span></div><h3>'+esc(p.title)+'</h3><p class="tiny">'+esc(author(p.author_id))+(p.store_id?' · '+esc(storeName(p.store_id)):'')+(p.brand_group?' · '+esc(p.brand_group):'')+'</p>'+(p.stock_status?'<span class="pill '+(fresh(p)?stockClass(p):"stock-old")+'">'+esc(fresh(p)?statusLabel(p):"Expired stock report")+'</span>':'')+(p.price!=null||p.aisle?'<p>'+esc([p.price==null?"":money(p.price),p.aisle?"Aisle "+p.aisle:""].filter(Boolean).join(" · "))+'</p>':'')+(p.content?'<p class="post-body">'+esc(p.content)+'</p>':'')+'<div class="grid">'+photoList(p).map(path=>storedPhotoHtml("post",path,"Community squishy photo")).join("")+'</div>'+ (poll.length?'<div class="notice"><strong>Poll</strong>'+poll.map((option,i)=>'<div class="row">'+(canPost()?btn((v?.choice===i+1?"✓ ":"")+option,"vote",p.id+"|"+(i+1)):esc(option))+'<span class="tiny">'+Number(c.votes?.[i]||0)+' votes</span></div>').join("")+'</div>':'')+'<div class="actions">'+btn((interaction.liked?"♥":"♡")+" "+Number(c.likes||0),"like",p.id)+btn((interaction.helpful?"✓ Helpful":"Helpful")+" "+Number(c.helpful||0),"helpful",p.id)+btn(interaction.saved?"★ Saved":"☆ Save","bookmark",p.id)+btn("Report","report-post",p.id)+(mine&&canPost()?btn("Edit","edit-post",p.id):"")+((mine||admin())?btn("Remove","remove-post",p.id,"danger small"):"")+(!mine?btn("Mute","mute",p.author_id)+btn("Block","block",p.author_id):"")+'</div><div class="tiny">Comments ('+cs.length+')</div>'+cs.map(x=>'<div class="notice" style="margin-left:'+(x.reply_to?16:0)+'px"><strong>'+esc(author(x.author_id))+'</strong>'+(x.reply_to?' <span class="tiny">↳ Reply</span>':'')+'<p>'+esc(x.content)+'</p><div class="tiny">'+esc(date(x.created_at))+'</div><div class="actions">'+(canPost()?btn("Reply","reply",p.id+"|"+x.id):"")+btn("Report","report-comment",x.id)+((x.author_id===user.id||admin())?btn("Remove","remove-comment",x.id):"")+'</div></div>').join("")+(canPost()?'<div class="tiny" id="reply-label-'+p.id+'">'+(replyTargets[p.id]?"Replying to a comment":"")+'</div><div class="row"><input id="comment-'+p.id+'" maxlength="800" placeholder="Write a kind comment">'+btn("Send","comment",p.id,"small")+'</div>':'')+'</article>';
+ }).join("")||empty("No posts match this view.");bindPhotoScope($("feedList"));
+ const toggle=async(id,key)=>{const old=interactionsV2.find(x=>x.post_id===id)||{member_id:user.id,post_id:id,liked:false,helpful:false,saved:false};const next={...old,[key]:!old[key]};await must(db.from("hq_post_interactions").upsert(next,{onConflict:"member_id,post_id"}));interactionsV2=interactionsV2.filter(x=>x.post_id!==id).concat(next);await loadFeed();};
+ on("like",id=>toggle(id,"liked"));on("helpful",id=>toggle(id,"helpful"));on("bookmark",id=>toggle(id,"saved"));
+ on("vote",async key=>{const [post_id,choice]=key.split("|");await must(db.from("hq_poll_votes").upsert({member_id:user.id,post_id,choice:Number(choice)},{onConflict:"member_id,post_id"}));votesV2=votesV2.filter(x=>x.post_id!==post_id).concat({post_id,choice:Number(choice)});await loadFeed();});
+ on("report-post",id=>reportItem({post_id:id}));on("report-comment",id=>reportItem({comment_id:id}));
+ on("reply",key=>{const [p,c]=key.split("|");replyTargets[p]=c;$("reply-label-"+p).textContent="Replying to a comment";$("comment-"+p).focus();});
+ on("comment",async id=>{const content=val("comment-"+id);if(!content)return;await must(db.from("comments").insert({post_id:id,author_id:user.id,content,reply_to:replyTargets[id]||null}));delete replyTargets[id];await loadFeed();});
+ const remove=async(id,type)=>{if(!confirm("Remove this "+type+"?"))return;const x=(type==="post"?postsV2:commentsV2).find(x=>x.id===id);if(admin()&&x.author_id!==user.id)await must(db.rpc("staff_review_content",{p_content_type:type,p_content_id:id,p_remove:true}));else await must(db.from(type==="post"?"posts":"comments").update({is_removed:true}).eq("id",id));await loadFeed();};
+ on("remove-post",id=>remove(id,"post"));on("remove-comment",id=>remove(id,"comment"));
+ on("edit-post",id=>{const p=postsV2.find(x=>x.id===id);if(!p)return;editingPost=id;const fields={postType:"post_type",postTitle:"title",postContent:"content",postStore:"store_id",stockStatus:"stock_status",postPrice:"price",postAisle:"aisle",postBrandGroup:"brand_group"};Object.entries(fields).forEach(([id,k])=>$(id).value=p[k]??"");$("pollOptions").value=(p.poll_options||[]).join("\n");$("pollOptions").disabled=true;$("postAnnouncement").checked=!!p.is_announcement;$("publishPost").textContent="Save post edits";$("draftStatus").textContent="Editing a published post. Existing photos stay; new uploads are appended.";go("feed");$("postTitle").focus();});
+ const memberFilter=async(id,kind)=>{if(!confirm(kind==="block"?"Block this member? You will no longer see each other's community posts.":"Mute this member's community posts?"))return;await must(db.from("hq_member_filters").upsert({member_id:user.id,target_id:id,kind},{onConflict:"member_id,target_id,kind"}));await loadV2State();await loadFeed();renderProfileExtras();};on("mute",id=>memberFilter(id,"mute"));on("block",id=>memberFilter(id,"block"));
+}
+["feedSearch","feedFilter","brandFilter"].forEach(id=>$(id).addEventListener(id==="feedSearch"?"input":"change",renderFeed));
+const draftFields=["postType","postTitle","postContent","postStore","stockStatus","postPrice","postAisle","postBrandGroup","pollOptions"];
+function draftValues(){return Object.fromEntries(draftFields.map(id=>[id,$(id).value]));}
+function clearComposer(){editingPost=null;draftFields.forEach(id=>{if(id==="postType")$(id).selectedIndex=0;else $(id).value="";});$("pollOptions").disabled=false;$("postAnnouncement").checked=false;clearSelectedPhoto("postPhoto");$("publishPost").textContent="Share with community";$("draftStatus").textContent="";}
+async function saveDraft(){if(!user||!canPost()||editingPost)return;await saveSettings({draft:draftValues()});$("draftStatus").textContent="Draft saved (text only).";}
+$("saveDraft").onclick=()=>run(saveDraft);$("clearDraft").onclick=()=>run(async()=>{clearTimeout(draftTimer);clearComposer();await saveSettings({draft:{}});});
+draftFields.forEach(id=>$(id).addEventListener("input",()=>{if(editingPost)return;clearTimeout(draftTimer);const uid=user?.id;draftTimer=setTimeout(()=>{if(user?.id===uid)saveDraft().catch(()=>{$("draftStatus").textContent="Draft not saved; try Save draft.";});},1000);}));
+async function uploadMany(uid){const files=[...$("postPhoto").files];if(files.length>5)throw Error("Choose up to 5 photos.");const paths=[];try{for(const file of files){const blob=await preparePhoto(file,"post");if(user?.id!==uid)throw Error("Sign in again.");const path=uid+"/"+crypto.randomUUID()+".jpg";await must(db.storage.from(PHOTO_BUCKETS.post).upload(path,blob,{contentType:"image/jpeg",cacheControl:"0",upsert:false}));paths.push(path);}return paths;}catch(e){await Promise.all(paths.map(p=>removeOwnedPhoto("post",p,uid)));throw e;}}
+$("publishPost").onclick=async()=>{if(!canPost()||$("publishPost").disabled)return;const uid=user.id;let paths=[];setPhotoBusy("publishPost",true,"Saving…");try{const p=postsV2.find(x=>x.id===editingPost),title=val("postTitle"),poll=p?p.poll_options||[]:val("pollOptions").split("\n").map(x=>x.trim()).filter(Boolean);if(!title)throw Error("Enter a title.");if(poll.length===1||poll.length>5||poll.some(x=>x.length>80))throw Error("A poll needs 2–5 choices, each under 80 characters.");const old=p?photoList(p):[];if(old.length+$("postPhoto").files.length>5)throw Error("A post can contain at most five photos.");const price=number("postPrice");if(price!=null&&(!Number.isFinite(price)||price<0))throw Error("Enter a valid price.");paths=await uploadMany(uid);const payload={post_type:val("postType"),title,content:opt("postContent"),store_id:opt("postStore"),stock_status:opt("stockStatus"),price,aisle:opt("postAisle"),brand_group:opt("postBrandGroup"),photo_paths:[...old,...paths],photo_url:[...old,...paths][0]||null,poll_options:poll,is_announcement:admin()&&$("postAnnouncement").checked};try{if(p)await must(db.from("posts").update(payload).eq("id",p.id).select("id").single());else await must(db.from("posts").insert({...payload,author_id:uid}));}catch(e){if(e.code&&/^[0-9A-Z]{5}$/.test(e.code))await Promise.all(paths.map(path=>removeOwnedPhoto("post",path,uid)));throw e;}clearTimeout(draftTimer);clearComposer();await saveSettings({draft:{}});await loadFeed();}catch(e){errorMessage(e);}finally{setPhotoBusy("publishPost",false);$("publishPost").textContent=editingPost?"Save post edits":"Share with community";}};
+const colFields={collectionName:"item_name",collectionBrand:"brand",collectionSize:"size",col_nickname:"nickname",col_series:"series",col_color:"color",col_scent:"scent",col_texture:"texture",col_purchased_on:"purchased_on",col_purchase_price:"purchase_price",col_purchased_store:"purchased_store",col_notes:"notes",col_quantity:"quantity",col_shelf:"shelf"};
+function clearCollection(){editingCol=null;Object.keys(colFields).forEach(id=>$(id).value="");$("col_quantity").value="1";$("col_shelf").value="My shelf";$("col_favorite").checked=false;clearSelectedPhoto("collectionPhoto");$("addCollection").textContent="Add to collection";$("cancelCollection").classList.add("hidden");}
+$("cancelCollection").onclick=clearCollection;
+loadCollection=async()=>{collectionV2=await must(db.from("collection_items").select("*").eq("member_id",user.id).order("created_at",{ascending:false}))||[];renderCollection();renderHome();};
+function renderCollection(){
+ const q=val("collectionSearch"),f=val("collectionFilter"),s=val("collectionSort"),list=collectionV2.filter(x=>(!q||contains(q,x.item_name,x.nickname,x.brand,x.series,x.color,x.size,x.scent,x.texture,x.shelf,x.notes))&&(f!=="favorites"||x.favorite));
+ if(s==="name")list.sort((a,b)=>a.item_name.localeCompare(b.item_name));if(s==="brand")list.sort((a,b)=>(a.brand||"").localeCompare(b.brand||""));if(s==="favorite")list.sort((a,b)=>Number(b.favorite)-Number(a.favorite));
+ const groups={};list.forEach(x=>(groups[x.shelf||"My shelf"]??=[]).push(x));const symbol={bows:"୨୧",flowers:"✿",stars:"✦",hearts:"♡",none:""}[settingsV2.shelf_decoration||"bows"];
+ releasePhotoScope($("collectionList"));$("collectionList").innerHTML=Object.entries(groups).map(([shelf,items])=>'<section class="shelfV2" data-style="'+esc(settingsV2.shelf_style||"rose")+'"><h3>'+symbol+' '+esc(shelf)+' '+symbol+'</h3><div class="grid">'+items.map(x=>card(x.item_name,storedPhotoHtml("collection",x.photo_url,"Collection photo")+(x.nickname?'<p>“'+esc(x.nickname)+'”</p>':'')+'<p class="tiny">'+esc([x.brand,x.series,x.size,x.color,x.scent,x.texture].filter(Boolean).join(" · "))+'</p><p>Qty '+qty(x)+(x.purchase_price!=null?' · '+money(x.purchase_price)+' each':'')+'</p>'+(x.purchased_on||x.purchased_store?'<p class="tiny">'+esc([x.purchased_on,x.purchased_store].filter(Boolean).join(" · "))+'</p>':'')+(x.notes?'<p>'+esc(x.notes)+'</p>':'')+'<div class="actions">'+btn(x.favorite?"♥ Favorite":"♡ Favorite","col-favorite",x.id)+btn("Edit","col-edit",x.id)+btn("Delete","col-delete",x.id,"danger small")+'</div>')).join("")+'</div></section>').join("")||empty("Your shelf is waiting for its first squishy!");
+ bindPhotoScope($("collectionList"));
+ on("col-favorite",async id=>{const x=collectionV2.find(x=>x.id===id);await must(db.from("collection_items").update({favorite:!x.favorite}).eq("id",id).eq("member_id",user.id).select("id").single());await loadCollection();});
+ on("col-edit",id=>{const x=collectionV2.find(x=>x.id===id);editingCol=id;Object.entries(colFields).forEach(([id,k])=>$(id).value=x[k]??"");$("col_favorite").checked=x.favorite;$("addCollection").textContent="Save changes";$("cancelCollection").classList.remove("hidden");$("collectionName").focus();});
+ on("col-delete",async id=>{if(!confirm("Delete this item and its photo?"))return;const x=await must(db.from("collection_items").delete().eq("id",id).eq("member_id",user.id).select("photo_url").single());await removeOwnedPhoto("collection",x.photo_url,user.id);await loadCollection();});
+ const now=new Date(),year=String(now.getFullYear()),month=year+"-"+String(now.getMonth()+1).padStart(2,"0");const thisMonth=collectionV2.filter(x=>(x.purchased_on||"").startsWith(month)),thisYear=collectionV2.filter(x=>(x.purchased_on||"").startsWith(year));
+ $("collectionStats").innerHTML=[["All squishies",total(collectionV2)],["This month",total(thisMonth)],["This year",total(thisYear)]].map(([k,n])=>'<div><strong>'+n+'</strong>'+k+'</div>').join("");
+ const spending=xs=>xs.reduce((n,x)=>n+(x.purchase_price==null?0:Number(x.purchase_price)*qty(x)),0);
+ const years=[...new Set(collectionV2.map(x=>x.purchased_on?.slice(0,4)).filter(Boolean))].sort().reverse();
+ $("spendingRecap").innerHTML='<details><summary>Private spending & yearly recaps</summary><p>Lifetime recorded: '+money(spending(collectionV2))+' · This month: '+money(spending(thisMonth))+' · This year: '+money(spending(thisYear))+'</p><p class="tiny">Only items with a recorded purchase price count toward spending. Monthly and yearly counts use purchase dates.</p>'+years.map(y=>'<p>'+esc(y)+': '+total(collectionV2.filter(x=>x.purchased_on?.startsWith(y)))+' squishies · '+money(spending(collectionV2.filter(x=>x.purchased_on?.startsWith(y))))+'</p>').join("")+'</details>';
+}
+$("addCollection").onclick=async()=>{if($("addCollection").disabled)return;const uid=user.id,old=collectionV2.find(x=>x.id===editingCol);setPhotoBusy("addCollection",true,"Saving…");let path=null;try{const payload=Object.fromEntries(Object.entries(colFields).map(([id,k])=>[k,opt(id)]));payload.item_name=val("collectionName");payload.quantity=Number(val("col_quantity")||1);payload.purchase_price=number("col_purchase_price");payload.favorite=$("col_favorite").checked;payload.shelf=val("col_shelf")||"My shelf";if(!payload.item_name)throw Error("Enter an item name.");if(!Number.isInteger(payload.quantity)||payload.quantity<1||payload.quantity>999||payload.purchase_price!=null&&payload.purchase_price<0)throw Error("Check quantity and purchase price.");path=await uploadPhoto("collectionPhoto","collection",uid);payload.photo_url=path||old?.photo_url||null;try{if(old)await must(db.from("collection_items").update(payload).eq("id",old.id).eq("member_id",uid).select("id").single());else await must(db.from("collection_items").insert({...payload,member_id:uid}));}catch(e){if(path&&e.code&&/^[0-9A-Z]{5}$/.test(e.code))await removeOwnedPhoto("collection",path,uid);throw e;}if(path&&old?.photo_url)await removeOwnedPhoto("collection",old.photo_url,uid);clearCollection();await loadCollection();}catch(e){errorMessage(e)}finally{setPhotoBusy("addCollection",false);$("addCollection").textContent=editingCol?"Save changes":"Add to collection";}};
+["collectionSearch","collectionSort","collectionFilter"].forEach(id=>$(id).addEventListener(id==="collectionSearch"?"input":"change",renderCollection));
+$("saveShelf").onclick=()=>run(async()=>{await saveSettings({shelf_style:val("shelfStyle"),shelf_decoration:val("shelfDecoration")});renderCollection();});
+const wishFields={wishName:"item_name",wishNotes:"notes",wish_brand:"brand",wish_priority:"priority",wish_min_price:"min_price",wish_max_price:"max_price"};
+function clearWish(){editingWish=null;Object.keys(wishFields).forEach(id=>$(id).value="");$("wish_priority").value="normal";$("wishPhoto").value="";$("addWish").textContent="Add to wishlist";$("cancelWish").classList.add("hidden");}
+$("cancelWish").onclick=clearWish;
+loadWishlist=async()=>{wishesV2=await must(db.from("wishlist_items").select("*").eq("member_id",user.id).order("created_at",{ascending:false}))||[];renderWishlist();renderHome();};
+function renderWishlist(){
+ const q=val("wishSearch"),f=val("wishFilter"),list=wishesV2.filter(x=>(!q||contains(q,x.item_name,x.brand,x.notes))&&(f==="all"||f===x.priority)).sort((a,b)=>(["normal","high","diso"].indexOf(b.priority)-["normal","high","diso"].indexOf(a.priority)));
+ releasePhotoScope($("wishlistList"));$("wishlistList").innerHTML=list.map(w=>{const mm=postsV2.filter(p=>matches(w,p));return card(w.item_name,storedPhotoHtml("collection",w.photo_url,"Wishlist photo")+'<span class="pill">'+esc(w.priority==="diso"?"DISO · Desperately In Search Of":w.priority==="high"?"High priority":"Wishlist")+'</span><p>'+esc(w.brand||"")+'</p>'+(w.min_price!=null||w.max_price!=null?'<p class="tiny">Desired price: '+esc([w.min_price!=null?money(w.min_price):"",w.max_price!=null?money(w.max_price):""].filter(Boolean).join(" – "))+'</p>':'')+(w.notes?'<p>'+esc(w.notes)+'</p>':'')+(mm.length?'<p class="pill stock-full">'+mm.length+' recent match'+(mm.length===1?"":"es")+'</p>'+mm.slice(0,3).map(p=>btn(p.title,"jump-post",p.id)).join(""):'')+'<div class="actions">'+btn("Move to collection","wish-move",w.id)+btn("Edit","wish-edit",w.id)+btn("Delete","wish-delete",w.id,"danger small")+'</div>');}).join("")||empty("Your wishlist is empty for now.");
+ bindPhotoScope($("wishlistList"));
+ on("wish-move",async id=>{await must(db.rpc("hq_move_wishlist",{wish_id:id}));await loadWishlist();await loadCollection();});
+ on("wish-edit",id=>{const w=wishesV2.find(x=>x.id===id);editingWish=id;Object.entries(wishFields).forEach(([id,k])=>$(id).value=w[k]??"");$("addWish").textContent="Save changes";$("cancelWish").classList.remove("hidden");$("wishName").focus();});
+ on("wish-delete",async id=>{if(!confirm("Delete this wishlist item?"))return;const w=await must(db.from("wishlist_items").delete().eq("id",id).eq("member_id",user.id).select("photo_url").single());await removeOwnedPhoto("collection",w.photo_url,user.id);await loadWishlist();});
+ on("jump-post",id=>{go("feed");$("feedSearch").value=postsV2.find(p=>p.id===id)?.title||"";$("feedFilter").value="all";$("brandFilter").value="";renderFeed();});
+}
+$("addWish").onclick=async()=>{if($("addWish").disabled)return;const uid=user.id,old=wishesV2.find(x=>x.id===editingWish);$("addWish").disabled=true;let path=null;try{const payload=Object.fromEntries(Object.entries(wishFields).map(([id,k])=>[k,opt(id)]));payload.min_price=number("wish_min_price");payload.max_price=number("wish_max_price");if(!payload.item_name)throw Error("Enter an item name.");if(payload.min_price!=null&&payload.min_price<0||payload.max_price!=null&&payload.max_price<0||payload.min_price!=null&&payload.max_price!=null&&payload.max_price<payload.min_price)throw Error("Check your price range.");path=await uploadPhoto("wishPhoto","collection",uid);payload.photo_url=path||old?.photo_url||null;try{if(old)await must(db.from("wishlist_items").update(payload).eq("id",old.id).eq("member_id",uid).select("id").single());else await must(db.from("wishlist_items").insert({...payload,member_id:uid}));}catch(e){if(path&&e.code&&/^[0-9A-Z]{5}$/.test(e.code))await removeOwnedPhoto("collection",path,uid);throw e;}if(path&&old?.photo_url)await removeOwnedPhoto("collection",old.photo_url,uid);clearWish();await loadWishlist();}catch(e){errorMessage(e)}finally{$("addWish").disabled=false;}};
+$("wishSearch").oninput=renderWishlist;$("wishFilter").onchange=renderWishlist;
+function renderProfileExtras(){
+ const shared=showcasesV2.filter(x=>x.published&&x.member_id!==user.id);
+ $("showcaseList").innerHTML=shared.map(x=>card(x.nickname||"Collector",'<div class="profile-banner">'+esc(({bows:"୨୧",flowers:"✿",stars:"✦",hearts:"♡",plain:""}[x.banner]||""))+'</div>'+(x.bio?'<p>'+esc(x.bio)+'</p>':'')+(x.favorite_brands?'<p class="tiny">Favorite brands: '+esc(x.favorite_brands)+'</p>':'')+(x.items?.length?'<p>'+x.items.map(esc).join(" · ")+'</p>':'')+btn("Mute","mute-showcase",x.member_id)+btn("Block","block-showcase",x.member_id))).join("")||empty("No shared showcases yet.");
+ $("filterList").innerHTML=filtersV2.map(x=>card(author(x.target_id),'<span class="pill">'+esc(x.kind)+'</span> '+btn("Undo","undo-filter",x.target_id+"|"+x.kind))).join("")||empty("No muted or blocked members.");
+ on("undo-filter",async key=>{const [id,kind]=key.split("|");await must(db.from("hq_member_filters").delete().eq("member_id",user.id).eq("target_id",id).eq("kind",kind));await loadV2State();await loadFeed();renderProfileExtras();});
+ const filter=async(id,kind)=>{if(!confirm(kind==="block"?"Block this member?":"Mute this member?"))return;await must(db.from("hq_member_filters").upsert({member_id:user.id,target_id:id,kind},{onConflict:"member_id,target_id,kind"}));await loadV2State();await loadFeed();renderProfileExtras();};
+ on("mute-showcase",id=>filter(id,"mute"));on("block-showcase",id=>filter(id,"block"));
+ $("myFeedback").innerHTML=feedbackV2.filter(x=>x.member_id===user.id).map(x=>card(x.message,'<span class="pill">'+esc(x.status)+'</span>')).join("")||empty("No feedback submitted yet.");
+ $("feedbackInbox").innerHTML=admin()?feedbackV2.map(x=>card(x.message,'<p class="tiny">'+esc(date(x.created_at))+' · '+esc(x.status)+'</p>'+btn("Review","feedback-status",x.id+"|reviewed")+btn("Resolve","feedback-status",x.id+"|resolved"))).join("")||empty("No feedback."):"";
+ on("feedback-status",async key=>{const [id,status]=key.split("|");await must(db.from("hq_feedback").update({status}).eq("id",id).select("id").single());await loadV2State();renderProfileExtras();});
+}
+$("savePreferences").onclick=()=>run(async()=>{await saveSettings({theme:val("profileTheme"),banner:val("bannerStyle"),seasonal:val("seasonalStyle"),bio:val("profileBio"),favorite_brands:val("profileBrands")});hydrateSettings();});
+$("saveNotifications").onclick=()=>run(async()=>{await saveSettings({notify_restock:$("notifyRestock").checked,notify_wishlist:$("notifyWishlist").checked,notify_announcements:$("notifyAnnouncements").checked});renderHome();alert("Notification preferences saved.");});
+$("saveShowcase").onclick=()=>run(async()=>{const published=$("publishShowcase").checked,include=$("includeShowcaseItems").checked;if(published&&!confirm("Share your username, bio, favorite brands and selected item names with approved members? Do not share personal information."))return;await must(db.from("hq_showcases").upsert({member_id:user.id,published,nickname:published?(profile.username||"Collector").slice(0,40):"",bio:published?val("profileBio"):"",favorite_brands:published?val("profileBrands"):"",theme:val("profileTheme"),banner:val("bannerStyle"),items:published&&include?collectionV2.slice(0,30).map(x=>x.item_name.slice(0,100)):[]},{onConflict:"member_id"}));await loadV2State();renderProfileExtras();alert("Privacy choices saved.");});
+$("sendFeedback").onclick=()=>run(async()=>{const message=val("feedbackMessage");if(!message)throw Error("Enter your feedback.");await must(db.from("hq_feedback").insert({member_id:user.id,message}));$("feedbackMessage").value="";await loadV2State();renderProfileExtras();});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go);const img=e.target.closest(".photo-slot img");if(img?.src&&img.src.startsWith("blob:")){$("largePhoto").src=img.src;$("photoDialog").showModal();}});
+$("closePhoto").onclick=()=>{$("photoDialog").close();$("largePhoto").removeAttribute("src");};
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;$("installApp").classList.remove("hidden");});
+$("installApp").onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null;$("installApp").classList.add("hidden");}};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+$("forgotPassword").onclick=()=>run(async()=>{const email=val("email");if(!email||!$("email").checkValidity())throw Error("Enter your email address first.");await must(db.auth.resetPasswordForEmail(email,{redirectTo:SITE_URL}));showMessage("authMessage","If an account exists, check your inbox for a password reset link.","good");});
+$("saveNewPassword").onclick=()=>run(async()=>{const password=$("newPassword").value;if(password.length<8)throw Error("Use at least eight characters.");await must(db.auth.updateUser({password}));$("newPassword").value="";recovery=false;history.replaceState(null,"",SITE_URL);await refresh();});
+const resetBase=resetPhotoSession;resetPhotoSession=()=>{resetBase();resetV2();};
+loadAll=async()=>{await loadV2State();$("announcementField").classList.toggle("hidden",!admin());await loadStores();await Promise.all([loadFeed(),loadCollection(),loadWishlist(),loadMyActions()]);if(admin())await loadAdmin();if(settingsV2.draft&&!editingPost&&canPost())Object.entries(settingsV2.draft).forEach(([id,value])=>{if(draftFields.includes(id)&&typeof value==="string"&&$(id))$(id).value=value;});renderHome();renderWishlist();renderProfileExtras();};
+$("cancelCollection").classList.add("hidden");$("cancelWish").classList.add("hidden");
+
 /* NAVIGATION */
 document.querySelectorAll(".tabs button").forEach(button=>{
- button.onclick=()=>showPage(button.dataset.page);
+ button.onclick=()=>go(button.dataset.page);
 });
 
 /* START */
@@ -1175,6 +1330,7 @@ function showRefreshError(error){
  showMessage("authMessage",authErrorMessage(error),"bad");
 }
 db.auth.onAuthStateChange(event=>{
+ if(event==="PASSWORD_RECOVERY"){recovery=true;setTimeout(()=>refresh().catch(showRefreshError),0);return;}
  if(["SIGNED_IN","SIGNED_OUT","USER_UPDATED"].includes(event))
   setTimeout(()=>refresh().catch(showRefreshError),0);
 });
@@ -1184,3 +1340,4 @@ refresh().catch(showRefreshError);
 </script>
 </body>
 </html>
+
