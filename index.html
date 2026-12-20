@@ -115,7 +115,7 @@ html[data-theme=dark]{color-scheme:dark;--paper:#261623;--card:#35233a;--ink:#ff
  <h2 class="title">Your account is under review ♡</h2>
  <p>Thank you for joining! New accounts are reviewed by an admin before posting access is enabled.</p>
  <p class="muted">You can sign out below.</p>
- <button id="pendingSignout" class="secondary">Sign out</button>
+ <div id="restrictedActions" class="hidden"></div><button id="pendingSignout" class="secondary">Sign out</button>
 </section>
 
 <section id="rulesView" class="panel auth hidden">
@@ -579,6 +579,8 @@ async function refreshSession(){
  if(!user)$("verifiedUsername").value="";
  $("authView").classList.toggle("hidden",!!user);
  $("pendingView").classList.add("hidden");
+ $("restrictedActions").classList.add("hidden");
+ $("restrictedActions").innerHTML="";
  $("rulesView").classList.add("hidden");
  $("appView").classList.add("hidden");
  $("tabs").classList.add("hidden");
@@ -605,7 +607,9 @@ async function refreshSession(){
  if(["rejected","deactivated","fully_suspended"].includes(profile.account_status)){
   $("pendingView").classList.remove("hidden");
   $("pendingView").querySelector("h2").textContent="Account access is restricted";
-  $("pendingView").querySelector("p").textContent="This account cannot currently access the community. Please contact an admin if you believe this is a mistake.";
+  $("pendingView").querySelector("p").textContent="This account cannot currently access the community. You can review account notices and appeal an active suspension below.";
+  $("restrictedActions").classList.remove("hidden");
+  await loadMyActions("restrictedActions");
   return;
  }
  if(!profile.rules_accepted_at || profile.rules_version!==RULES_VERSION){
@@ -946,12 +950,12 @@ $("saveProfile").onclick=async()=>{
  finally{setPhotoBusy("saveProfile",false);}
 };
 
-async function loadMyActions(){
+async function loadMyActions(target="myActions"){
  const {data,error}=await db.from("moderation_actions").select("*")
   .eq("member_id",user.id).order("created_at",{ascending:false});
- if(error){$("myActions").textContent="No account notices available.";return;}
+ if(error){$(target).textContent="No account notices available.";return;}
 
- $("myActions").innerHTML=(data||[]).length?data.map(action=>`
+ $(target).innerHTML=(data||[]).length?data.map(action=>`
   <div class="notice">
    <strong>${esc(action.action_type.replaceAll("_"," "))}</strong>
    <p>${esc(action.reason)}</p>
@@ -974,7 +978,7 @@ async function loadMyActions(){
     });
     if(error)throw error;
     alert("Your appeal was submitted.");
-    await loadMyActions();
+    await loadMyActions(target);
    }catch(error){errorMessage(error);}
   };
  });
@@ -1170,7 +1174,7 @@ async function loadV2State(){
  a.forEach(x=>{if(x.error)console.warn("Feature load",x.error.message)});
  [settingsV2,favoritesV2,filtersV2,interactionsV2,votesV2,showcasesV2,feedbackV2]=a.map((x,i)=>x.data||(i===0?{}:[]));hydrateSettings();
 }
-function resetV2(){postsV2=[];commentsV2=[];collectionV2=[];wishesV2=[];settingsV2={};favoritesV2=[];filtersV2=[];interactionsV2=[];votesV2=[];showcasesV2=[];feedbackV2=[];countsV2={};namesV2={};routeV2=[];editingPost=null;editingCol=null;editingWish=null;replyTargets={};clearTimeout(draftTimer);if(mapV2){mapV2.remove();mapV2=null;layerV2=null;}document.documentElement.dataset.theme="pink";["homeRestocks","homeMatches","homeAnnouncements","globalResults","notificationList","storeList","routeList","achievementGrid","filterList","showcaseList","myFeedback","feedbackInbox","spendingRecap","collectionStats","homeStats"].forEach(id=>$(id).innerHTML="");["globalSearch","feedSearch","storeSearch","postStoreSearch","collectionSearch","wishSearch","profileBio","profileBrands","feedbackMessage"].forEach(id=>$(id).value="");clearComposer();clearCollection();clearWish();$("photoDialog").close();$("largePhoto").removeAttribute("src");showPage("home");}
+function resetV2(){postsV2=[];commentsV2=[];collectionV2=[];wishesV2=[];settingsV2={};favoritesV2=[];filtersV2=[];interactionsV2=[];votesV2=[];showcasesV2=[];feedbackV2=[];countsV2={};namesV2={};routeV2=[];editingPost=null;editingCol=null;editingWish=null;replyTargets={};clearTimeout(draftTimer);if(mapV2){mapV2.remove();mapV2=null;layerV2=null;}document.documentElement.dataset.theme="pink";["homeRestocks","homeMatches","homeAnnouncements","globalResults","notificationList","storeList","routeList","achievementGrid","filterList","showcaseList","myFeedback","feedbackInbox","spendingRecap","collectionStats","homeStats","pendingMembers","memberList","reportList","moderationList","appealList","activityList","myActions","restrictedActions"].forEach(id=>$(id).innerHTML="");["globalSearch","feedSearch","storeSearch","postStoreSearch","collectionSearch","wishSearch","profileBio","profileBrands","feedbackMessage"].forEach(id=>$(id).value="");clearComposer();clearCollection();clearWish();$("profileEmail").textContent="";$("profileDisplay").value="";$("profileUsername").value="";$("photoDialog").close();$("largePhoto").removeAttribute("src");showPage("home");}
 function renderHome(){
  if(!user||!profile)return;
  $("homeGreeting").textContent="Happy hunting, "+(profile.username||"collector")+"! ♡";
@@ -1219,12 +1223,14 @@ $("addStore").onclick=()=>run(async()=>{const name=val("storeName"),latitude=num
 $("storeSearch").oninput=renderStores;$("storeFilter").onchange=renderStores;
 loadFeed=async()=>{
  postsV2=await must(db.from("posts").select("*").eq("is_removed",false).order("created_at",{ascending:false}).limit(150))||[];
+ postsV2=postsV2.filter(p=>!filtersV2.some(f=>f.target_id===p.author_id));
  commentsV2=postsV2.length?await must(db.from("comments").select("*").in("post_id",postsV2.map(p=>p.id)).eq("is_removed",false).order("created_at"))||[]:[];
- const ids=[...new Set([...postsV2.map(p=>p.author_id),...commentsV2.map(c=>c.author_id)])];namesV2={};
+ commentsV2=commentsV2.filter(c=>!filtersV2.some(f=>f.target_id===c.author_id));
+ const ids=[...new Set([...postsV2.map(p=>p.author_id),...commentsV2.map(c=>c.author_id),...filtersV2.map(f=>f.target_id)])];namesV2={};
  if(ids.length){const r=await db.rpc("get_public_profiles",{p_profile_ids:ids});if(!r.error)(r.data||[]).forEach(x=>namesV2[x.id]=x);}
  const r=await db.rpc("hq_post_counts");countsV2={};if(!r.error)(r.data||[]).forEach(x=>countsV2[x.post_id]=x);
  const b=$("brandFilter").value;$("brandFilter").innerHTML='<option value="">All brands</option>'+[...new Set(postsV2.map(p=>p.brand_group).filter(Boolean))].sort().map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");$("brandFilter").value=b;
- renderFeed();renderStores();renderHome();
+ renderFeed();renderStores();renderHome();renderWishlist();
 };
 function renderFeed(){
  const q=val("feedSearch"),f=val("feedFilter"),brand=val("brandFilter");
@@ -1239,7 +1245,7 @@ function renderFeed(){
  on("report-post",id=>reportItem({post_id:id}));on("report-comment",id=>reportItem({comment_id:id}));
  on("reply",key=>{const [p,c]=key.split("|");replyTargets[p]=c;$("reply-label-"+p).textContent="Replying to a comment";$("comment-"+p).focus();});
  on("comment",async id=>{const content=val("comment-"+id);if(!content)return;await must(db.from("comments").insert({post_id:id,author_id:user.id,content,reply_to:replyTargets[id]||null}));delete replyTargets[id];await loadFeed();});
- const remove=async(id,type)=>{if(!confirm("Remove this "+type+"?"))return;const x=(type==="post"?postsV2:commentsV2).find(x=>x.id===id);if(admin()&&x.author_id!==user.id)await must(db.rpc("staff_review_content",{p_content_type:type,p_content_id:id,p_remove:true}));else await must(db.from(type==="post"?"posts":"comments").update({is_removed:true}).eq("id",id));await loadFeed();};
+ const remove=async(id,type)=>{if(!confirm("Remove this "+type+"?"))return;const x=(type==="post"?postsV2:commentsV2).find(x=>x.id===id);if(admin()&&x.author_id!==user.id)await must(db.rpc("staff_review_content",{p_content_type:type,p_content_id:id,p_remove:true}));else {const removed=await must(db.rpc("hq_remove_own_content",{p_content_type:type,p_content_id:id}));if(!removed)throw Error("Content could not be removed.");}await loadFeed();};
  on("remove-post",id=>remove(id,"post"));on("remove-comment",id=>remove(id,"comment"));
  on("edit-post",id=>{const p=postsV2.find(x=>x.id===id);if(!p)return;editingPost=id;const fields={postType:"post_type",postTitle:"title",postContent:"content",postStore:"store_id",stockStatus:"stock_status",postPrice:"price",postAisle:"aisle",postBrandGroup:"brand_group"};Object.entries(fields).forEach(([id,k])=>$(id).value=p[k]??"");$("pollOptions").value=(p.poll_options||[]).join("\n");$("pollOptions").disabled=true;$("postAnnouncement").checked=!!p.is_announcement;$("publishPost").textContent="Save post edits";$("draftStatus").textContent="Editing a published post. Existing photos stay; new uploads are appended.";go("feed");$("postTitle").focus();});
  const memberFilter=async(id,kind)=>{if(!confirm(kind==="block"?"Block this member? You will no longer see each other's community posts.":"Mute this member's community posts?"))return;await must(db.from("hq_member_filters").upsert({member_id:user.id,target_id:id,kind},{onConflict:"member_id,target_id,kind"}));await loadV2State();await loadFeed();renderProfileExtras();};on("mute",id=>memberFilter(id,"mute"));on("block",id=>memberFilter(id,"block"));
